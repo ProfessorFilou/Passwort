@@ -63,7 +63,7 @@
     .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255,255,255,.45); animation: ripple .55s linear; pointer-events: none; }
     @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
-    main { max-width: 740px; width: 100%; margin: 0 auto; padding: 44px 18px 64px; flex: 1; }
+    main { max-width: 760px; width: 100%; margin: 0 auto; padding: 44px 18px 64px; flex: 1; }
     .hero { text-align: center; margin-bottom: 28px; animation: fadeUp .45s var(--smooth); }
     h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.95rem, 4vw, 2.55rem); letter-spacing: -.03em; margin-bottom: 6px; }
     .hero p { color: var(--muted); font-size: .96rem; max-width: 520px; margin: 0 auto; }
@@ -112,11 +112,20 @@
     .drawer { display: none; margin-top: 22px; flex-direction: column; gap: 16px; animation: fadeUp .35s ease-out; }
     .drawer.open { display: flex; }
     .info-block { background: #fff; border-radius: 24px; padding: 24px 28px; border: 1px solid #eceef1; box-shadow: var(--shadow-sm); }
-    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
+    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
     .info-block p, .info-block li { color: var(--muted); font-size: .92rem; }
     .info-block p + p { margin-top: 8px; }
     .info-block ul { padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
     .info-block code { background: #f1f3f4; padding: 2px 7px; border-radius: 6px; color: var(--text); font-size: .84rem; }
+
+    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .pipe-step { border: 1px solid #eceef1; border-radius: 16px; padding: 12px 14px; background: var(--bg); }
+    .pipe-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .pipe-step strong { font-size: .85rem; color: var(--text); }
+    .pipe-status { font-size: .71rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: #e8eaed; color: var(--muted); transition: .25s; }
+    .pipe-status.hit { background: var(--red-soft); color: #c5221f; }
+    .pipe-status.clean { background: var(--green-soft); color: #137333; }
+    .pipe-step p { font-size: .81rem !important; margin: 0 !important; }
 
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px);
@@ -199,46 +208,81 @@
         </button>
       </div>
     </section>
-
     <div class="more-trigger">
       <button type="button" class="btn btn-outline" id="moreBtn">
         <svg id="moreIcon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-        <span id="moreText">Mehr Infos &amp; Tipps zur Passwortsicherheit nachlesen</span>
+        <span id="moreText">Wie funktioniert der Check &amp; mehr Infos nachlesen</span>
       </button>
     </div>
 
     <section class="drawer" id="infoDrawer">
       <div class="info-block">
         <h2>
-          <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-          Datenschutz – Warum nichts gespeichert oder gesendet wird
+          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          1. So arbeitet die Prüf-Engine in Echtzeit (Live-Diagnose)
         </h2>
-        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die gesamte Berechnung lokal in deinem Browser stattfindet.</p>
+        <p>Während du tippst, durchläuft dein Passwort vier unabhängige Prüf-Algorithmen direkt im Arbeitsspeicher deines Browsers:</p>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>Wort-Segmentierung</strong><span class="pipe-status" id="st-seg">Bereit</span></div>
+            <p>Zerlegt zusammengesetzte Wörter sowie rückwärts geschriebene Begriffe in ihre Bestandteile.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>Leetspeak-Decoder</strong><span class="pipe-status" id="st-leet">Bereit</span></div>
+            <p>Wandelt Ersetzungen wie <code>a→4</code>, <code>e→3</code>, <code>i→1</code>, <code>o→0</code>, <code>s→5</code> zurück und entlarvt Schein-Komplexität.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>QWERTZ-Graph</strong><span class="pipe-status" id="st-qwertz">Bereit</span></div>
+            <p>Erkennt benachbarte Tastenfolgen auf deutschen Tastaturen (z. B. <code>qwertz</code>, <code>asdfgh</code>, <code>yxcvbn</code>).</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>zxcvbn &amp; Datenbanken</strong><span class="pipe-status" id="st-zxc">Bereit</span></div>
+            <p>Prüft gegen über 30.000 englische/deutsche Wörter, Vornamen, Nachnamen, Jahreszahlen &amp; Wortlisten.</p>
+          </div>
+        </div>
       </div>
 
       <div class="info-block">
         <h2>
-          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Tipps für Passwort-Sicherheit
+          <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          2. Datenschutz – Warum nichts gespeichert oder übertragen wird
+        </h2>
+        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder zu uns übertragen</strong>. Es bleibt komplett auf deinem Rechner, denn die gesamte Berechnung findet lokal in deinem Browser statt. Es werden weder Cookies noch <code>localStorage</code> oder Server-Schnittstellen genutzt.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          3. Wie aussagekräftig ist die Knack-Zeit?
+        </h2>
+        <p>Da es keine offizielle Formel zur Berechnung der Stärke eines Passworts gibt und Angreifer über immer mehr Rechenleistung verfügen, ist die dargestellte „benötigte Zeit“ ein grober Richtwert für schnelle Offline-Hardware. Im Zweifel kann ein Angreifer das Passwort durch gezieltes Erraten sogar noch schneller finden.</p>
+        <p>Ein wirklich sicheres Passwort ist mehr als die bloße Summe aus Großbuchstaben, Zahlen und Sonderzeichen.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          4. Tipps für gute und sichere Passwörter
         </h2>
         <ul>
           <li>Gute und sichere Passwörter muss man sich auch merken können.</li>
-          <li>Für Menschen kryptische Passwörter mit wenigen Zeichen (wie <code>zXcv6n!</code>) sind für aktuelle Hardware oft in weniger als <strong>2 Tagen</strong> geknackt.</li>
-          <li>Länge schlägt Komplexität: Ein langer, selbst ausgedachter Satz aus mehreren unzusammenhängenden Wörtern (<code>MeinPasswortistgut&amp;sicher</code>) ist leicht zu merken und braucht extrem viel Rechenzeit.</li>
-          <li>Verwende für wichtige Dienste (E-Mail, Online-Banking) immer ein eigenes Passwort.</li>
+          <li>Für Menschen kryptische Passwörter mit wenigen Zeichen (beispielsweise <code>zXcv6n!</code>) sind für aktuelle Computer in weniger als <strong>2 Tagen</strong> geknackt.</li>
+          <li>Ein ganzer Satz ist einfach zu merken und als Passwort sehr gut geeignet: <code>MeinPasswortistgut&amp;sicher</code> ist deutlich schwerer herauszufinden.</li>
+          <li>Auch gute und starke Passwörter sollte man nicht für mehrere Dienste gleichzeitig verwenden.</li>
         </ul>
       </div>
 
       <div class="info-block">
         <h2>
           <svg style="color:var(--red)" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg>
-          So prüft der Check dein Passwort
+          5. Typische Angriffe &amp; verwendete Wörterbücher
         </h2>
-        <p>Statt nur Buchstaben und Sonderzeichen zu zählen, simuliert die Seite echte Angreifer-Methoden mit <code>zxcvbn</code>, deutscher Wort-Segmentierung, Leetspeak-Erkennung (<code>a→4</code>, <code>s→5</code>, <code>o→0</code>) und QWERTZ-Tastaturmustern:</p>
+        <p>Bei <strong>WLAN-Passwörtern</strong> oder <strong>Online-Logins</strong> kann ein Angreifer nicht Millionen Passwörter in der Sekunde testen. Werden jedoch Datenbanken gestohlen, simulieren Passwort-Knacker genau diese Muster – weshalb alte Regeln wie <code>P4s5w0rt!</code> heute nicht mehr ausreichen:</p>
         <ul>
           <li><code>deutsch</code> &amp; <code>english</code>: die häufigsten deutschen und englischen Wörter (auch zusammengesetzt).</li>
-          <li><code>vornamenm</code> / <code>vornamenf</code> / <code>nachnamen</code>: häufige deutsche und englische Vor- und Nachnamen.</li>
-          <li><code>passwords</code> &amp; <code>l33t subs</code>: bekannte Passwort-Muster und Zahlen-Ersetzungen wie <code>P4s5w0rt!</code>.</li>
+          <li><code>vornamenm</code> / <code>vornamenf</code> / <code>nachnamen</code>: häufige deutsche Vor- und Nachnamen.</li>
+          <li><code>male_names</code> / <code>female_names</code> / <code>surnames</code>: englische Vor- und Nachnamen.</li>
+          <li><code>passwords</code> &amp; <code>l33t subs</code>: häufig verwendete Passwörter sowie Ersetzung von Buchstaben durch Ziffern (<code>a→4</code>, <code>s→5</code>, <code>o→0</code>).</li>
         </ul>
       </div>
     </section>
@@ -301,10 +345,11 @@
       const lower = norm(raw);
       const unleet = deLeet(raw);
       const dp = new Array(n + 1).fill(null);
-      dp = { unknown: 0, tokens: [] };
+      dp.splice(0, 1, { unknown: 0, tokens: [] });
 
       for (let i = 0; i < n; i++) {
-        if (!dp[i]) continue;
+        const cur = dp.at(i);
+        if (!cur) continue;
         for (let j = i + 2; j <= n; j++) {
           const subL = lower.slice(i, j);
           const subU = unleet.slice(i, j);
@@ -315,18 +360,23 @@
 
           if (dict) {
             const cand = {
-              unknown: dp[i].unknown,
-              tokens: [...dp[i].tokens, { text: raw.slice(i, j), dict, tag, known: true }]
+              unknown: cur.unknown,
+              tokens: [...cur.tokens, { text: raw.slice(i, j), dict, tag, known: true }]
             };
-            if (!dp[j] || cand.unknown < dp[j].unknown || (cand.unknown === dp[j].unknown && cand.tokens.length < dp[j].tokens.length)) {
-              dp[j] = cand;
+            const prevBest = dp.at(j);
+            if (!prevBest || cand.unknown < prevBest.unknown || (cand.unknown === prevBest.unknown && cand.tokens.length < prevBest.tokens.length)) {
+              dp.splice(j, 1, cand);
             }
           }
         }
-        const skip = { unknown: dp[i].unknown + 1, tokens: [...dp[i].tokens, { text: raw[i], known: false }] };
-        if (!dp[i + 1] || skip.unknown < dp[i + 1].unknown) dp[i + 1] = skip;
+        const skip = { unknown: cur.unknown + 1, tokens: [...cur.tokens, { text: raw.charAt(i), known: false }] };
+        const nextBest = dp.at(i + 1);
+        if (!nextBest || skip.unknown < nextBest.unknown) {
+          dp.splice(i + 1, 1, skip);
+        }
       }
-      return dp[n].tokens.filter(t => t.known);
+      const endState = dp.at(n);
+      return endState ? endState.tokens.filter(t => t.known) : [];
     }
 
     function shannonEntropy(str) {
@@ -369,6 +419,13 @@
       return 'Milliarden Jahre';
     }
 
+    function setPipe(id, hit, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'pipe-status ' + (hit === null ? '' : (hit ? 'hit' : 'clean'));
+      el.textContent = text;
+    }
+
     function check(val) {
       if (!val) {
         bar.style.width = '0%';
@@ -378,12 +435,20 @@
         entropyEl.textContent = '0 Bit';
         statusBox.className = 'status-text';
         statusText.textContent = 'Gib ein Passwort ein, um die Sicherheitsanalyse zu starten.';
+        ['st-seg','st-leet','st-qwertz','st-zxc'].forEach(id => setPipe(id, null, 'Bereit'));
         return;
       }
 
       const z = typeof window.zxcvbn === 'function' ? window.zxcvbn(val, ALL_WORDS) : null;
       const segHits = segmentWords(val);
       const qwertzHit = findQwertzWalk(val);
+      const hasLeet = segHits.some(m => m.tag === 'Leetspeak') || (z && z.sequence && z.sequence.some(s => s.l33t));
+
+      setPipe('st-seg', segHits.length > 0, segHits.length > 0 ? `${segHits.length} Treffer` : 'Kein Treffer');
+      setPipe('st-leet', hasLeet, hasLeet ? 'Erkannt' : 'Unauffällig');
+      setPipe('st-qwertz', !!qwertzHit, qwertzHit ? `Muster: ${qwertzHit}` : 'Unauffällig');
+      const zMatches = z && z.sequence ? z.sequence.filter(s => s.pattern !== 'bruteforce').length : 0;
+      setPipe('st-zxc', zMatches > 0, zMatches > 0 ? `${zMatches} Muster` : 'Sicher');
 
       let guesses = z ? z.guesses : Math.pow(62, val.length);
       let score = z ? z.score : Math.min(4, Math.floor(val.length / 4));
@@ -427,7 +492,7 @@
         { pct: 100, color: 'var(--green)', textColor: 'var(--green)', box: 'good', label: 'Sehr stark', fallback: 'Ausgezeichnet! Selbst mit großen Wörterbüchern und schneller Hardware extrem schwer zu knacken.' }
       ];
 
-      const lv = levels[Math.min(4, Math.max(0, score))];
+      const lv = levels.at(Math.min(4, Math.max(0, score)));
       bar.style.width = lv.pct + '%';
       bar.style.backgroundColor = lv.color;
       labelEl.textContent = lv.label;
@@ -460,14 +525,14 @@
       window.crypto.getRandomValues(arr);
       pw.type = 'text';
       document.getElementById('eyeIcon').innerHTML = EYE_OFF;
-      pw.value = Array.from(arr, x => chars[x % chars.length]).join('');
+      pw.value = Array.from(arr, x => chars.charAt(x % chars.length)).join('');
       check(pw.value);
     });
 
     document.getElementById('moreBtn').addEventListener('click', () => {
       const drawer = document.getElementById('infoDrawer');
       const open = drawer.classList.toggle('open');
-      document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Mehr Infos & Tipps zur Passwortsicherheit nachlesen';
+      document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Wie funktioniert der Check & mehr Infos nachlesen';
       document.getElementById('moreIcon').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
       if (open) drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
