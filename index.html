@@ -28,24 +28,27 @@
       color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
     }
     svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255,255,255,.9); backdrop-filter: blur(14px);
+      background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
       border-bottom: 1px solid #eceef1; padding: 14px 24px;
     }
-    .nav { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .nav { max-width: 780px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
     .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.42rem; font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -.02em; }
-    .dots { display: flex; gap: 4px; }
-    .dots span { width: 8px; height: 8px; border-radius: 50%; animation: float 2.8s infinite ease-in-out; }
-    .dots span:nth-child(1) { background: var(--blue); }
-    .dots span:nth-child(2) { background: var(--red); animation-delay: .16s; }
-    .dots span:nth-child(3) { background: var(--yellow); animation-delay: .32s; }
-    .dots span:nth-child(4) { background: var(--green); animation-delay: .48s; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+    .brand-key {
+      width: 34px; height: 34px; border-radius: 50%; background: var(--blue-soft); color: var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      animation: floatKey 2.8s ease-in-out infinite;
+    }
+    .brand-key svg { width: 19px; height: 19px; }
+    @keyframes floatKey { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
     .badge-local {
       display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft);
       color: #137333; padding: 5px 13px; border-radius: 9999px; font-size: .78rem; font-weight: 700;
     }
+
     .btn {
       position: relative; overflow: hidden; border: none; border-radius: 9999px;
       font-family: inherit; font-weight: 600; font-size: .87rem; padding: 10px 20px;
@@ -61,12 +64,12 @@
     .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255,255,255,.45); animation: ripple .55s linear; pointer-events: none; }
     @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
-    main { max-width: 780px; width: 100%; margin: 0 auto; padding: 42px 18px 64px; flex: 1; }
-    .hero { text-align: center; margin-bottom: 28px; animation: fadeUp .5s var(--smooth); }
-    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.95rem, 4vw, 2.6rem); letter-spacing: -.03em; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: .96rem; max-width: 550px; margin: 0 auto; }
+    main { max-width: 740px; width: 100%; margin: 0 auto; padding: 44px 18px 64px; flex: 1; }
+    .hero { text-align: center; margin-bottom: 28px; animation: fadeUp .45s var(--smooth); }
+    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.95rem, 4vw, 2.55rem); letter-spacing: -.03em; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: .96rem; max-width: 520px; margin: 0 auto; }
 
-    .card { background: var(--card); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg); border: 1px solid #eceef1; animation: fadeUp .6s var(--smooth); }
+    .card { background: var(--card); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg); border: 1px solid #eceef1; animation: fadeUp .55s var(--smooth); }
     .input-box { position: relative; margin-bottom: 18px; }
     .input-lead { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: .2s; }
     input[type="password"], input[type="text"] {
@@ -82,33 +85,27 @@
     }
     .icon-btn:hover { background: #f1f3f4; color: var(--text); transform: scale(1.06); }
 
-    .segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
-    .seg { height: 7px; border-radius: 9999px; background: #e8eaed; transition: background .35s ease, transform .3s var(--spring); }
-    .seg.on { transform: scaleY(1.18); }
+    /* Ein cleaner Fortschrittsbalken */
+    .bar-track { width: 100%; height: 9px; border-radius: 9999px; background: #e8eaed; overflow: hidden; margin-bottom: 22px; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 9999px; background: var(--red); transition: width .4s var(--smooth), background-color .35s ease; }
 
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
-    .stat { background: var(--bg); padding: 14px 16px; border-radius: 18px; transition: transform .2s; }
+    /* 3 Stats */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--bg); padding: 15px 18px; border-radius: 18px; transition: transform .2s; }
     .stat:hover { transform: translateY(-2px); }
     .stat small { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
     .stat strong { font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
 
-    .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .scen { border: 1px solid #eceef1; border-radius: 14px; padding: 10px 14px; font-size: .82rem; background: #fff; }
-    .scen span { display: block; color: var(--muted); font-size: .74rem; }
-    .scen b { font-weight: 700; }
+    /* Ein kleiner, präziser Hinweistext */
+    .status-text {
+      background: var(--blue-soft); color: #174ea6; padding: 14px 18px; border-radius: 16px;
+      font-size: .91rem; display: flex; align-items: flex-start; gap: 10px; transition: background-color .3s, color .3s;
+    }
+    .status-text svg { margin-top: 2px; }
+    .status-text.warn { background: var(--red-soft); color: #b31412; }
+    .status-text.mid { background: var(--yellow-soft); color: #9a5300; }
+    .status-text.good { background: var(--green-soft); color: #137333; }
 
-    .matches { display: none; background: var(--yellow-soft); border: 1px solid #fde293; border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; }
-    .matches.show { display: block; animation: pop .25s ease-out; }
-    .matches-head { display: flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; color: #b06000; margin-bottom: 8px; }
-    .tokens { display: flex; flex-wrap: wrap; gap: 7px; }
-    .token { background: #fff; border: 1px solid #fbbc04; border-radius: 12px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 6px; animation: pop .25s var(--spring); }
-    .token code { font-weight: 700; font-size: .88rem; }
-    .tag { font-size: .71rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; }
-    .tag-red { background: var(--red-soft); color: #c5221f; }
-    .tag-yel { background: var(--yellow-soft); color: #b06000; }
-    .tag-blu { background: var(--blue-soft); color: #1967d2; }
-
-    .tip { background: var(--blue-soft); color: #174ea6; padding: 13px 16px; border-radius: 16px; font-size: .9rem; display: flex; align-items: center; gap: 10px; }
     .gen-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid #f1f3f4; }
     .len-pills { display: inline-flex; background: #f1f3f4; padding: 3px; border-radius: 9999px; gap: 2px; }
     .len-btn { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: .78rem; font-weight: 700; padding: 5px 11px; border-radius: 9999px; cursor: pointer; transition: .2s; }
@@ -119,20 +116,11 @@
     .drawer { display: none; margin-top: 22px; flex-direction: column; gap: 16px; animation: fadeUp .35s ease-out; }
     .drawer.open { display: flex; }
     .info-block { background: #fff; border-radius: 24px; padding: 24px 28px; border: 1px solid #eceef1; box-shadow: var(--shadow-sm); }
-    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.16rem; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
+    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.15rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
     .info-block p, .info-block li { color: var(--muted); font-size: .92rem; }
     .info-block p + p { margin-top: 8px; }
     .info-block ul { padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
     .info-block code { background: #f1f3f4; padding: 2px 7px; border-radius: 6px; color: var(--text); font-size: .84rem; }
-
-    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
-    .pipe-step { border: 1px solid #eceef1; border-radius: 16px; padding: 12px 14px; background: var(--bg); }
-    .pipe-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
-    .pipe-step strong { font-size: .85rem; color: var(--text); }
-    .pipe-status { font-size: .71rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: #e8eaed; color: var(--muted); }
-    .pipe-status.hit { background: var(--red-soft); color: #c5221f; }
-    .pipe-status.clean { background: var(--green-soft); color: #137333; }
-    .pipe-step p { font-size: .81rem !important; margin: 0 !important; }
 
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px);
@@ -141,21 +129,22 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     footer { text-align: center; padding: 20px; font-size: .83rem; color: var(--muted); background: #fff; border-top: 1px solid #eceef1; }
-    @media (max-width: 640px) { .stats, .scenarios { grid-template-columns: 1fr; } .card { padding: 22px 18px; } }
+    @media (max-width: 600px) { .stats { grid-template-columns: 1fr; } .card { padding: 22px 18px; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pop { from { opacity: 0; transform: scale(.93); } to { opacity: 1; transform: scale(1); } }
   </style>
 </head>
 <body>
   <header>
     <div class="nav">
       <a href="#" class="brand">
-        <div class="dots"><span></span><span></span><span></span><span></span></div>
+        <span class="brand-key">
+          <svg viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+        </span>
         professorfilou
       </a>
       <span class="badge-local">
         <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-        100% Offline im Browser
+        100% Lokal im Browser
       </span>
     </div>
   </header>
@@ -163,14 +152,14 @@
   <main>
     <section class="hero">
       <h1>Wie sicher ist mein Passwort?</h1>
-      <p>Echtzeit-Analyse mit <strong>zxcvbn</strong>, deutscher Wort-Segmentierung, Leetspeak-Decoder, QWERTZ-Musterprüfung und Shannon-Entropie.</p>
+      <p>Prüft dein Passwort in Echtzeit direkt auf deinem Gerät gegen Wörterbücher, Namen, Leetspeak und Tastaturmuster.</p>
     </section>
 
     <section class="card">
       <div class="input-box">
         <input type="password" id="pw" placeholder="Passwort eingeben..." autocomplete="off" spellcheck="false" />
         <span class="input-lead">
-          <svg viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
         </span>
         <div class="actions">
           <button type="button" class="icon-btn" id="clrBtn" title="Eingabe löschen">
@@ -185,33 +174,20 @@
         </div>
       </div>
 
-      <div class="segments">
-        <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
-      </div>
+      <!-- 1 durchgehender Balken -->
+      <div class="bar-track"><div class="bar-fill" id="bar"></div></div>
 
+      <!-- 3 Stats -->
       <div class="stats">
-        <div class="stat"><small>Offline-GPU (100 Mrd./Sek.)</small><strong id="time">–</strong></div>
-        <div class="stat"><small>Sicherheitsstufe</small><strong id="label">Warte auf Eingabe</strong></div>
-        <div class="stat"><small>Shannon-Entropie</small><strong id="entropy">0 Bit</strong></div>
+        <div class="stat"><small>Knack-Zeit</small><strong id="time">–</strong></div>
+        <div class="stat"><small>Bewertung</small><strong id="label">Warte auf Eingabe</strong></div>
+        <div class="stat"><small>Entropie</small><strong id="entropy">0 Bit</strong></div>
       </div>
 
-      <div class="scenarios">
-        <div class="scen"><span>WLAN / WPA2-Angriff</span><b id="tWlan">–</b></div>
-        <div class="scen"><span>Online-Login (ohne Sperre)</span><b id="tOnline">–</b></div>
-        <div class="scen"><span>Online-Login (mit Sperre)</span><b id="tThrottled">–</b></div>
-      </div>
-
-      <div class="matches" id="matchBox">
-        <div class="matches-head">
-          <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
-          Erkannte Wörterbuch- &amp; Muster-Treffer:
-        </div>
-        <div class="tokens" id="tokens"></div>
-      </div>
-
-      <div class="tip">
+      <!-- 1 kleiner, klarer Text -->
+      <div class="status-text" id="statusBox">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-        <span id="tip">Gib ein Passwort ein, um die lokale Analyse in Echtzeit zu starten.</span>
+        <span id="statusText">Gib ein Passwort ein, um die Sicherheitsanalyse zu starten.</span>
       </div>
 
       <div class="gen-row">
@@ -230,47 +206,21 @@
         </button>
       </div>
     </section>
+
     <div class="more-trigger">
       <button type="button" class="btn btn-outline" onclick="toggleInfos()">
         <svg id="moreIcon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-        <span id="moreText">Wie funktioniert der Check &amp; mehr Infos nachlesen</span>
+        <span id="moreText">Mehr Infos &amp; Tipps zur Passwortsicherheit nachlesen</span>
       </button>
     </div>
 
     <section class="drawer" id="infoDrawer">
       <div class="info-block">
         <h2>
-          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
-          So arbeitet die Prüf-Engine in Echtzeit (Live-Diagnose)
-        </h2>
-        <p>Während du tippst, durchläuft dein Passwort nacheinander vier unabhängige Prüf-Algorithmen direkt im Arbeitsspeicher deines Browsers:</p>
-        <div class="pipeline">
-          <div class="pipe-step">
-            <div class="pipe-head"><strong>1. Wort-Segmentierung</strong><span class="pipe-status" id="st-seg">Bereit</span></div>
-            <p>Zerlegt zusammengesetzte Wörter sowie rückwärts geschriebene Begriffe in ihre Bestandteile.</p>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-head"><strong>2. Leetspeak-Decoder</strong><span class="pipe-status" id="st-leet">Bereit</span></div>
-            <p>Wandelt Ersetzungen wie <code>a→4</code>, <code>e→3</code>, <code>i→1</code>, <code>o→0</code>, <code>s→5</code> zurück und entlarvt Schein-Komplexität.</p>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-head"><strong>3. QWERTZ-Graph</strong><span class="pipe-status" id="st-qwertz">Bereit</span></div>
-            <p>Erkennt benachbarte Tastenfolgen auf deutschen Tastaturen (z. B. <code>qwertz</code>, <code>asdfgh</code>, <code>yxcvbn</code>).</p>
-          </div>
-          <div class="pipe-step">
-            <div class="pipe-head"><strong>4. zxcvbn &amp; 9 Datenbanken</strong><span class="pipe-status" id="st-zxc">Bereit</span></div>
-            <p>Prüft gegen über 30.000 englische/deutsche Wörter, Vornamen, Nachnamen, Jahreszahlen &amp; bekannte Wortlisten.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="info-block">
-        <h2>
           <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
           Datenschutz – Warum nichts gespeichert oder gesendet wird
         </h2>
-        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder zu uns übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die gesamte Berechnung lokal in deinem Browser stattfindet.</p>
-        <p>Eine strenge <code>Content-Security-Policy (connect-src 'none')</code> verbietet der Seite technisch jede Netzwerkverbindung beim Prüfen. Es gibt keinen Server, der deine Eingaben empfangen könnte.</p>
+        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die gesamte Berechnung lokal in deinem Browser stattfindet. Eine strenge <code>Content-Security-Policy (connect-src 'none')</code> verbietet der Seite technisch jede Netzwerkverbindung.</p>
       </div>
 
       <div class="info-block">
@@ -280,23 +230,22 @@
         </h2>
         <ul>
           <li>Gute und sichere Passwörter muss man sich auch merken können.</li>
-          <li>Für Menschen kryptische Passwörter mit wenigen Zeichen sind für aktuelle Grafikkarten oft in weniger als <strong>2 Tagen</strong> geknackt.</li>
-          <li>Länge schlägt Komplexität: Ein langer, selbst ausgedachter Satz aus mehreren unzusammenhängenden Wörtern ist leicht zu merken und braucht extrem viel Rechenzeit.</li>
-          <li>Auch gute und starke Passwörter sollte man nicht für mehrere Dienste gleichzeitig verwenden.</li>
+          <li>Für Menschen kryptische Passwörter mit wenigen Zeichen (wie <code>zXcv6n!</code>) sind für aktuelle Hardware oft in weniger als <strong>2 Tagen</strong> geknackt.</li>
+          <li>Länge schlägt Komplexität: Ein langer, selbst ausgedachter Satz aus mehreren unzusammenhängenden Wörtern (<code>MeinPasswortistgut&amp;sicher</code>) ist leicht zu merken und braucht extrem viel Rechenzeit.</li>
+          <li>Verwende für wichtige Dienste (E-Mail, Online-Banking) immer ein eigenes Passwort.</li>
         </ul>
       </div>
 
       <div class="info-block">
         <h2>
           <svg style="color:var(--red)" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg>
-          Typische Angriffe &amp; verwendete Wörterbücher
+          So prüft der Check dein Passwort
         </h2>
-        <p>Bei <strong>WLAN-Passwörtern</strong> oder <strong>Online-Logins</strong> kann ein Angreifer nicht Millionen Eingaben pro Sekunde testen. Werden jedoch Datenbanken gestohlen, prüfen Angreifer mit spezialisierten Programmen:</p>
+        <p>Statt nur Buchstaben und Sonderzeichen zu zählen, simuliert die Seite echte Angreifer-Methoden mit <code>zxcvbn</code>, deutscher Wort-Segmentierung, Leetspeak-Erkennung (<code>a→4</code>, <code>s→5</code>, <code>o→0</code>) und QWERTZ-Tastaturmustern:</p>
         <ul>
-          <li><code>deutsch</code> &amp; <code>english</code>: die häufigsten deutschen und englischen Wörter.</li>
-          <li><code>vornamenm</code> / <code>vornamenf</code> / <code>nachnamen</code>: häufige deutsche Vor- und Nachnamen.</li>
-          <li><code>male_names</code> / <code>female_names</code> / <code>surnames</code>: englische Vor- und Nachnamen.</li>
-          <li><code>passwords</code>: häufig verwendete Passwörter sowie <code>l33t subs</code> (Ersetzung von Buchstaben durch Ziffern).</li>
+          <li><code>deutsch</code> &amp; <code>english</code>: die häufigsten deutschen und englischen Wörter (auch zusammengesetzt).</li>
+          <li><code>vornamenm</code> / <code>vornamenf</code> / <code>nachnamen</code>: häufige deutsche und englische Vor- und Nachnamen.</li>
+          <li><code>passwords</code> &amp; <code>l33t subs</code>: bekannte Passwort-Muster und Zahlen-Ersetzungen wie <code>P4s5w0rt!</code>.</li>
         </ul>
       </div>
     </section>
@@ -309,12 +258,10 @@
     Passwort in die Zwischenablage kopiert
   </div>
   <script>
-    const pw = document.getElementById('pw'), timeEl = document.getElementById('time'),
-          labelEl = document.getElementById('label'), entropyEl = document.getElementById('entropy'),
-          tWlan = document.getElementById('tWlan'), tOnline = document.getElementById('tOnline'),
-          tThrottled = document.getElementById('tThrottled'), matchBox = document.getElementById('matchBox'),
-          tokensEl = document.getElementById('tokens'), tipEl = document.getElementById('tip'),
-          segs = document.querySelectorAll('.seg');
+    const pw = document.getElementById('pw'), bar = document.getElementById('bar'),
+          timeEl = document.getElementById('time'), labelEl = document.getElementById('label'),
+          entropyEl = document.getElementById('entropy'), statusBox = document.getElementById('statusBox'),
+          statusText = document.getElementById('statusText');
 
     const EYE_OPEN = '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
     const EYE_OFF = '<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
@@ -350,8 +297,8 @@
     const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
     const deLeet = s => norm(s).split('').map(c => LEET[c] || c).join('');
     const revStr = s => s.split('').reverse().join('');
-    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+    // Gefixte Dynamic-Programming Wort-Segmentierung (erkennt z.B. "hallowiegehts" -> hallo + wie + gehts)
     function segmentWords(raw) {
       const n = raw.length;
       const lower = norm(raw);
@@ -366,7 +313,7 @@
           const subU = unleet.slice(i, j);
           let dict = WORD_TO_DICT.get(subL);
           let tag = '';
-          if (!dict && WORD_TO_DICT.has(subU)) { dict = WORD_TO_DICT.get(subU); tag = 'l33t subs'; }
+          if (!dict && WORD_TO_DICT.has(subU)) { dict = WORD_TO_DICT.get(subU); tag = 'Leetspeak'; }
           if (!dict && subL.length >= 4 && WORD_TO_DICT.has(revStr(subL))) { dict = WORD_TO_DICT.get(revStr(subL)); tag = 'rückwärts'; }
 
           if (dict) {
@@ -425,40 +372,24 @@
       return 'Milliarden Jahre';
     }
 
-    function setPipe(id, hit, text) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = 'pipe-status ' + (hit === null ? '' : (hit ? 'hit' : 'clean'));
-      el.textContent = text;
-    }
-
     function check(val) {
-      tokensEl.innerHTML = '';
-
       if (!val) {
-        segs.forEach(s => { s.style.background = '#e8eaed'; s.classList.remove('on'); });
-        timeEl.textContent = '–'; labelEl.textContent = 'Warte auf Eingabe';
-        labelEl.style.color = 'var(--text)'; entropyEl.textContent = '0 Bit';
-        tWlan.textContent = '–'; tOnline.textContent = '–'; tThrottled.textContent = '–';
-        matchBox.classList.remove('show');
-        tipEl.textContent = 'Gib ein Passwort ein, um die lokale Analyse in Echtzeit zu starten.';
-        ['st-seg','st-leet','st-qwertz','st-zxc'].forEach(id => setPipe(id, null, 'Bereit'));
+        bar.style.width = '0%';
+        timeEl.textContent = '–';
+        labelEl.textContent = 'Warte auf Eingabe';
+        labelEl.style.color = 'var(--text)';
+        entropyEl.textContent = '0 Bit';
+        statusBox.className = 'status-text';
+        statusText.textContent = 'Gib ein Passwort ein, um die Sicherheitsanalyse zu starten.';
         return;
       }
 
       const z = typeof zxcvbn === 'function' ? zxcvbn(val, ALL_WORDS) : null;
       const segHits = segmentWords(val);
       const qwertzHit = findQwertzWalk(val);
-      const hasLeet = segHits.some(m => m.tag === 'l33t subs') || (z && z.sequence && z.sequence.some(s => s.l33t));
-
-      setPipe('st-seg', segHits.length > 0, segHits.length > 0 ? `${segHits.length} Treffer` : 'Kein Treffer');
-      setPipe('st-leet', hasLeet, hasLeet ? 'Erkannt' : 'Unauffällig');
-      setPipe('st-qwertz', !!qwertzHit, qwertzHit ? `Muster: ${qwertzHit}` : 'Unauffällig');
-      const zMatches = z && z.sequence ? z.sequence.filter(s => s.pattern !== 'bruteforce').length : 0;
-      setPipe('st-zxc', zMatches > 0, zMatches > 0 ? `${zMatches} Muster` : 'Sicher');
 
       let guesses = z ? z.guesses : Math.pow(60, val.length);
-      let score = z ? z.score : 1;
+      let score = z ? z.score : Math.min(4, Math.floor(val.length / 4));
 
       if (segHits.length > 0) {
         const covered = segHits.reduce((a, b) => a + b.text.length, 0);
@@ -474,54 +405,46 @@
       }
 
       timeEl.textContent = fmtTime(guesses / 1e11);
-      tWlan.textContent = fmtTime(guesses / 1e5);
-      tOnline.textContent = fmtTime(guesses / 10);
-      tThrottled.textContent = fmtTime((guesses / 100) * 3600);
       entropyEl.textContent = shannonEntropy(val) + ' Bit';
 
-      const seen = new Set();
-      segHits.forEach(m => {
-        seen.add(m.text.toLowerCase());
-        tokensEl.innerHTML += `<div class="token"><code>${esc(m.text)}</code><span class="tag tag-red">dict: ${esc(m.dict)}</span>${m.tag ? `<span class="tag tag-yel">${esc(m.tag)}</span>` : ''}</div>`;
-      });
-
-      if (qwertzHit && !seen.has(qwertzHit.toLowerCase())) {
-        seen.add(qwertzHit.toLowerCase());
-        tokensEl.innerHTML += `<div class="token"><code>${esc(qwertzHit)}</code><span class="tag tag-blu">QWERTZ-Tastaturweg</span></div>`;
+      // Kompakte, gut lesbare Erklärung für den kleinen Text
+      const findings = [];
+      if (segHits.length > 0) {
+        const words = segHits.map(m => `„${m.text}“${m.tag ? ` (${m.tag})` : ''}`).join(', ');
+        findings.push(`Bekannte Wörter/Namen erkannt: ${words}.`);
       }
-
-      if (z && z.sequence) {
-        z.sequence.forEach(s => {
-          if (s.pattern === 'bruteforce' || seen.has(s.token.toLowerCase())) return;
-          const lbl = s.pattern === 'dictionary' ? `dict: ${s.dictionary_name === 'user_inputs' ? 'deutsch' : s.dictionary_name}` : s.pattern;
-          tokensEl.innerHTML += `<div class="token"><code>${esc(s.token)}</code><span class="tag tag-blu">${esc(lbl)}</span>${s.l33t ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
-        });
+      if (qwertzHit) {
+        findings.push(`Tastaturmuster „${qwertzHit}“ entdeckt.`);
       }
-      matchBox.classList.toggle('show', tokensEl.children.length > 0);
+      if (findings.length === 0 && z && z.sequence) {
+        const extra = z.sequence.find(s => s.pattern !== 'bruteforce');
+        if (extra) {
+          findings.push(`Vorhersagbares Muster (${extra.pattern}) bei „${extra.token}“ erkannt.`);
+        }
+      }
 
       const levels = [
-        [1, 'var(--red)', 'Sehr schwach', 'Extrem leicht zu erraten! Besteht aus bekannten Wörtern, Namen oder Tastaturmustern.'],
-        [1, 'var(--red)', 'Schwach', 'Bekannte Wörter oder Leetspeak reichen gegen moderne Wörterbuch-Attacken nicht aus.'],
-        [2, 'var(--yellow)', 'Mittel', 'Für einfache Logins okay, aber für wichtige Konten noch zu kurz oder erratbar.'],
-        [3, 'var(--blue)', 'Stark', 'Gutes Passwort mit hoher Länge und wenigen vorhersagbaren Mustern.'],
-        [4, 'var(--green)', 'Sehr stark', 'Ausgezeichnet! Selbst mit großen Datenbanken und GPU-Clustern extrem schwer zu knacken.']
+        { pct: 15, color: 'var(--red)', textColor: 'var(--red)', box: 'warn', label: 'Sehr schwach', fallback: 'Extrem leicht zu erraten. Nutze mehr Länge und vermeide bekannte Wörter oder Zahlenfolgen.' },
+        { pct: 35, color: 'var(--red)', textColor: 'var(--red)', box: 'warn', label: 'Schwach', fallback: 'Noch zu leicht zu knacken. Ergänze weitere unzusammenhängende Wörter oder Zeichen.' },
+        { pct: 60, color: 'var(--yellow)', textColor: '#b06000', box: 'mid', label: 'Mittel', fallback: 'Für einfache Logins okay, aber für wichtige Konten wie E-Mail oder Banking noch zu kurz.' },
+        { pct: 82, color: 'var(--blue)', textColor: 'var(--blue)', box: '', label: 'Stark', fallback: 'Gutes Passwort mit hoher Länge und wenigen vorhersagbaren Mustern.' },
+        { pct: 100, color: 'var(--green)', textColor: 'var(--green)', box: 'good', label: 'Sehr stark', fallback: 'Ausgezeichnet! Selbst mit großen Wörterbüchern und schneller Hardware extrem schwer zu knacken.' }
       ];
-      const lv = levels[Math.min(4, Math.max(0, score))];
 
-      segs.forEach((s, idx) => {
-        const active = idx < lv;
-        s.style.background = active ? lv : '#e8eaed';
-        s.classList.toggle('on', active);
-      });
-      labelEl.textContent = lv;
-      labelEl.style.color = lv === 'var(--yellow)' ? '#b06000' : lv;
-      tipEl.textContent = lv;
+      const lv = levels[Math.min(4, Math.max(0, score))];
+      bar.style.width = lv.pct + '%';
+      bar.style.backgroundColor = lv.color;
+      labelEl.textContent = lv.label;
+      labelEl.style.color = lv.textColor;
+
+      statusBox.className = 'status-text ' + lv.box;
+      statusText.textContent = findings.length > 0 ? findings.join(' ') : lv.fallback;
     }
 
     function toggleInfos() {
       const drawer = document.getElementById('infoDrawer');
       const open = drawer.classList.toggle('open');
-      document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Wie funktioniert der Check & mehr Infos nachlesen';
+      document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Mehr Infos & Tipps zur Passwortsicherheit nachlesen';
       document.getElementById('moreIcon').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
       if (open) drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
