@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloudflare.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src https://gstatic.com; connect-src 'none'; form-action 'none';" />
   <title>Wie sicher ist mein Passwort? – professorfilou</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
+  <script src="https://cloudflare.com"></script>
   <style>
     :root {
       --bg: #f8f9fa; --card: #ffffff; --text: #202124; --muted: #5f6368; --line: #dadce0;
@@ -85,18 +84,15 @@
     }
     .icon-btn:hover { background: #f1f3f4; color: var(--text); transform: scale(1.06); }
 
-    /* Ein cleaner Fortschrittsbalken */
     .bar-track { width: 100%; height: 9px; border-radius: 9999px; background: #e8eaed; overflow: hidden; margin-bottom: 22px; }
     .bar-fill { height: 100%; width: 0%; border-radius: 9999px; background: var(--red); transition: width .4s var(--smooth), background-color .35s ease; }
 
-    /* 3 Stats */
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
     .stat { background: var(--bg); padding: 15px 18px; border-radius: 18px; transition: transform .2s; }
     .stat:hover { transform: translateY(-2px); }
     .stat small { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
     .stat strong { font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
 
-    /* Ein kleiner, präziser Hinweistext */
     .status-text {
       background: var(--blue-soft); color: #174ea6; padding: 14px 18px; border-radius: 16px;
       font-size: .91rem; display: flex; align-items: flex-start; gap: 10px; transition: background-color .3s, color .3s;
@@ -174,17 +170,14 @@
         </div>
       </div>
 
-      <!-- 1 durchgehender Balken -->
       <div class="bar-track"><div class="bar-fill" id="bar"></div></div>
 
-      <!-- 3 Stats -->
       <div class="stats">
         <div class="stat"><small>Knack-Zeit</small><strong id="time">–</strong></div>
         <div class="stat"><small>Bewertung</small><strong id="label">Warte auf Eingabe</strong></div>
         <div class="stat"><small>Entropie</small><strong id="entropy">0 Bit</strong></div>
       </div>
 
-      <!-- 1 kleiner, klarer Text -->
       <div class="status-text" id="statusBox">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
         <span id="statusText">Gib ein Passwort ein, um die Sicherheitsanalyse zu starten.</span>
@@ -200,7 +193,7 @@
             <button type="button" class="len-btn" data-len="24">24</button>
           </div>
         </div>
-        <button type="button" class="btn btn-blue" onclick="genRand(event)">
+        <button type="button" class="btn btn-blue" id="genBtn">
           <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
           Zufalls-Passwort generieren
         </button>
@@ -208,7 +201,7 @@
     </section>
 
     <div class="more-trigger">
-      <button type="button" class="btn btn-outline" onclick="toggleInfos()">
+      <button type="button" class="btn btn-outline" id="moreBtn">
         <svg id="moreIcon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
         <span id="moreText">Mehr Infos &amp; Tipps zur Passwortsicherheit nachlesen</span>
       </button>
@@ -220,7 +213,7 @@
           <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
           Datenschutz – Warum nichts gespeichert oder gesendet wird
         </h2>
-        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die gesamte Berechnung lokal in deinem Browser stattfindet. Eine strenge <code>Content-Security-Policy (connect-src 'none')</code> verbietet der Seite technisch jede Netzwerkverbindung.</p>
+        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die gesamte Berechnung lokal in deinem Browser stattfindet.</p>
       </div>
 
       <div class="info-block">
@@ -279,7 +272,12 @@
         'mai','juni','juli','august','september','oktober','november','dezember','sicher','sicherheit','computer',
         'internet','telefon','handy','fenster','buch','schwarz','weiss','rot','blau','gruen','gelb','gold','silber',
         'meister','koenig','kaiser','engel','drache','wald','berg','meer','strand','regen','schnee','wolke','filou',
-        'professor','konto','bank','geld','test','zugang','login','benutzer','super','mega','geil','cool','lol','haha'
+        'professor','konto','bank','geld','test','zugang','login','benutzer','super','mega','geil','cool','lol','haha',
+        'machen','mache','macht','gehen','gehe','kommen','komme','kommt','sehen','sehe','sieht','haben','habe','hat',
+        'werden','werde','wird','koennen','kann','muessen','muss','wollen','will','sollen','soll','sagen','sagt',
+        'geben','gibt','nehmen','nimmt','finden','findet','bleiben','bleibt','liegen','liegt','stehen','steht',
+        'essen','trinken','schlafen','arbeiten','spielen','lernen','lesen','schreiben','laufen','fahren','fliegen',
+        'klein','gross','lang','kurz','alt','neu','jung','schnell','langsam','hoch','tief','hell','dunkel','warm','kalt'
       ],
       vornamenm: ['thomas','michael','andreas','stefan','christian','markus','alexander','martin','daniel','tobias','sebastian','lukas','jonas','leon','finn','noah','elias','paul','felix','maximilian','julian','tim','jan','philipp','david','niklas','kevin','patrick','florian','matthias','frank','peter','wolfgang','klaus','hans','sven','oliver','marco','simon','moritz','jakob','max','ben','leo'],
       vornamenf: ['anna','julia','sarah','laura','lisa','lena','katharina','marie','sophie','mia','emma','hannah','leonie','emily','clara','lea','amelie','johanna','luisa','nele','alina','jana','vanessa','melanie','nicole','nadine','sabrina','sandra','andrea','petra','sabine','monika','claudia','susanne','karin','katrin','tanja','anja','nina','pia','eva'],
@@ -298,7 +296,6 @@
     const deLeet = s => norm(s).split('').map(c => LEET[c] || c).join('');
     const revStr = s => s.split('').reverse().join('');
 
-    // Gefixte Dynamic-Programming Wort-Segmentierung (erkennt z.B. "hallowiegehts" -> hallo + wie + gehts)
     function segmentWords(raw) {
       const n = raw.length;
       const lower = norm(raw);
@@ -384,11 +381,11 @@
         return;
       }
 
-      const z = typeof zxcvbn === 'function' ? zxcvbn(val, ALL_WORDS) : null;
+      const z = typeof window.zxcvbn === 'function' ? window.zxcvbn(val, ALL_WORDS) : null;
       const segHits = segmentWords(val);
       const qwertzHit = findQwertzWalk(val);
 
-      let guesses = z ? z.guesses : Math.pow(60, val.length);
+      let guesses = z ? z.guesses : Math.pow(62, val.length);
       let score = z ? z.score : Math.min(4, Math.floor(val.length / 4));
 
       if (segHits.length > 0) {
@@ -407,7 +404,6 @@
       timeEl.textContent = fmtTime(guesses / 1e11);
       entropyEl.textContent = shannonEntropy(val) + ' Bit';
 
-      // Kompakte, gut lesbare Erklärung für den kleinen Text
       const findings = [];
       if (segHits.length > 0) {
         const words = segHits.map(m => `„${m.text}“${m.tag ? ` (${m.tag})` : ''}`).join(', ');
@@ -441,49 +437,63 @@
       statusText.textContent = findings.length > 0 ? findings.join(' ') : lv.fallback;
     }
 
-    function toggleInfos() {
+    let genLen = 16;
+    document.querySelectorAll('.len-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.len-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        genLen = parseInt(btn.dataset.len, 10);
+      });
+    });
+
+    document.getElementById('genBtn').addEventListener('click', (e) => {
+      const b = e.currentTarget, r = document.createElement('span'), d = Math.max(b.clientWidth, b.clientHeight);
+      r.style.width = r.style.height = d + 'px';
+      r.style.left = (e.clientX - b.getBoundingClientRect().left - d / 2) + 'px';
+      r.style.top = (e.clientY - b.getBoundingClientRect().top - d / 2) + 'px';
+      r.className = 'ripple';
+      b.appendChild(r);
+      setTimeout(() => r.remove(), 550);
+
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
+      const arr = new Uint32Array(genLen);
+      window.crypto.getRandomValues(arr);
+      pw.type = 'text';
+      document.getElementById('eyeIcon').innerHTML = EYE_OFF;
+      pw.value = Array.from(arr, x => chars[x % chars.length]).join('');
+      check(pw.value);
+    });
+
+    document.getElementById('moreBtn').addEventListener('click', () => {
       const drawer = document.getElementById('infoDrawer');
       const open = drawer.classList.toggle('open');
       document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Mehr Infos & Tipps zur Passwortsicherheit nachlesen';
       document.getElementById('moreIcon').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
       if (open) drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    let genLen = 16;
-    document.querySelectorAll('.len-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.len-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        genLen = parseInt(btn.dataset.len, 10);
-      };
     });
 
-    function genRand(e) {
-      if (e && e.currentTarget) {
-        const b = e.currentTarget, r = document.createElement('span'), d = Math.max(b.clientWidth, b.clientHeight);
-        r.style.width = r.style.height = d + 'px';
-        r.style.left = (e.clientX - b.getBoundingClientRect().left - d/2) + 'px';
-        r.style.top = (e.clientY - b.getBoundingClientRect().top - d/2) + 'px';
-        r.className = 'ripple'; b.appendChild(r); setTimeout(() => r.remove(), 550);
-      }
-      const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
-      const a = new Uint32Array(genLen); crypto.getRandomValues(a);
-      pw.type = 'text'; document.getElementById('eyeIcon').innerHTML = EYE_OFF;
-      pw.value = Array.from(a, x => c[x % c.length]).join(''); check(pw.value);
-    }
-
     pw.addEventListener('input', () => check(pw.value));
-    document.getElementById('clrBtn').onclick = () => { pw.value = ''; check(''); pw.focus(); };
-    document.getElementById('visBtn').onclick = () => {
+    pw.addEventListener('keyup', () => check(pw.value));
+
+    document.getElementById('clrBtn').addEventListener('click', () => {
+      pw.value = '';
+      check('');
+      pw.focus();
+    });
+
+    document.getElementById('visBtn').addEventListener('click', () => {
       const hidden = pw.type === 'password';
       pw.type = hidden ? 'text' : 'password';
       document.getElementById('eyeIcon').innerHTML = hidden ? EYE_OFF : EYE_OPEN;
-    };
-    document.getElementById('cpyBtn').onclick = () => {
+    });
+
+    document.getElementById('cpyBtn').addEventListener('click', () => {
       if (!pw.value) return;
       navigator.clipboard.writeText(pw.value);
-      const t = document.getElementById('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200);
-    };
+      const t = document.getElementById('toast');
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    });
   </script>
 </body>
 </html>
