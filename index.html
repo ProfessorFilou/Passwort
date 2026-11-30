@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloudflare.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src https://gstatic.com; connect-src https://pwnedpasswords.com; form-action 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloudflare.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src https://gstatic.com; connect-src 'none'; form-action 'none';" />
   <title>Wie sicher ist mein Passwort? – professorfilou</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -17,61 +17,61 @@
       --yellow: #fbbc04; --yellow-soft: #fef7e0;
       --green: #34a853; --green-soft: #e6f4ea;
       --shadow-sm: 0 1px 3px rgba(60,64,67,.08);
-      --shadow-lg: 0 14px 36px rgba(60,64,67,.10);
+      --shadow-lg: 0 18px 44px rgba(60,64,67,.10);
+      --spring: cubic-bezier(.34,1.56,.64,1);
+      --smooth: cubic-bezier(.22,1,.36,1);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6;
-      min-height: 100vh; display: flex; flex-direction: column;
+      background: radial-gradient(circle at 50% -120px, rgba(26,115,232,.07), transparent 55%), var(--bg);
+      color: var(--text); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column;
     }
     svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
     header {
       position: sticky; top: 0; z-index: 30;
-      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid #eceef1; padding: 12px 24px;
+      background: rgba(255,255,255,.9); backdrop-filter: blur(14px);
+      border-bottom: 1px solid #eceef1; padding: 14px 24px;
     }
-    .nav { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -.02em; }
+    .nav { max-width: 800px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.42rem; font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -.02em; }
     .dots { display: flex; gap: 4px; }
     .dots span { width: 8px; height: 8px; border-radius: 50%; animation: float 2.8s infinite ease-in-out; }
     .dots span:nth-child(1) { background: var(--blue); }
-    .dots span:nth-child(2) { background: var(--red); animation-delay: .15s; }
-    .dots span:nth-child(3) { background: var(--yellow); animation-delay: .3s; }
-    .dots span:nth-child(4) { background: var(--green); animation-delay: .45s; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .dots span:nth-child(2) { background: var(--red); animation-delay: .16s; }
+    .dots span:nth-child(3) { background: var(--yellow); animation-delay: .32s; }
+    .dots span:nth-child(4) { background: var(--green); animation-delay: .48s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3.5px); } }
+    .badge-local {
+      display: inline-flex; align-items: center; gap: 6px; background: var(--green-soft);
+      color: #137333; padding: 5px 13px; border-radius: 9999px; font-size: .78rem; font-weight: 700;
+    }
     .btn {
-      border: none; border-radius: 9999px; font-family: inherit; font-weight: 600; font-size: .86rem;
-      padding: 10px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-      transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, box-shadow .2s;
+      position: relative; overflow: hidden; border: none; border-radius: 9999px;
+      font-family: inherit; font-weight: 600; font-size: .87rem; padding: 10px 20px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .22s var(--spring), background .2s, box-shadow .2s;
     }
     .btn:hover { transform: translateY(-2px); }
     .btn:active { transform: scale(.96); }
-    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(26,115,232,.25); }
-    .btn-blue:hover { background: var(--blue-h); }
-    .btn-soft { background: var(--blue-soft); color: var(--blue); }
-    .btn-soft:hover { background: #d2e3fc; }
+    .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(26,115,232,.26); }
+    .btn-blue:hover { background: var(--blue-h); box-shadow: 0 5px 15px rgba(26,115,232,.34); }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
     .btn-outline:hover { background: #f1f3f4; }
+    .ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgba(255,255,255,.45); animation: ripple .55s linear; pointer-events: none; }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
-    main { max-width: 820px; width: 100%; margin: 0 auto; padding: 38px 18px 64px; flex: 1; }
-    .hero { text-align: center; margin-bottom: 26px; animation: fadeUp .45s ease-out; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 7px; background: var(--green-soft);
-      color: #137333; padding: 5px 15px; border-radius: 9999px; font-size: .82rem; font-weight: 600; margin-bottom: 12px;
-    }
-    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.9rem, 4vw, 2.55rem); letter-spacing: -.03em; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: .96rem; max-width: 590px; margin: 0 auto; }
+    main { max-width: 780px; width: 100%; margin: 0 auto; padding: 42px 18px 64px; flex: 1; }
+    .hero { text-align: center; margin-bottom: 28px; animation: fadeUp .5s var(--smooth); }
+    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.95rem, 4vw, 2.6rem); letter-spacing: -.03em; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: .96rem; max-width: 550px; margin: 0 auto; }
 
-    .card {
-      background: var(--card); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg);
-      border: 1px solid #eceef1; animation: fadeUp .55s ease-out;
-    }
+    .card { background: var(--card); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg); border: 1px solid #eceef1; animation: fadeUp .6s var(--smooth); }
     .input-box { position: relative; margin-bottom: 18px; }
     .input-lead { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: .2s; }
     input[type="password"], input[type="text"] {
-      width: 100%; font-size: 1.15rem; font-weight: 500; padding: 17px 124px 17px 48px;
-      border-radius: 9999px; border: 2px solid var(--line); outline: none; transition: .25s;
+      width: 100%; font-size: 1.16rem; font-weight: 500; padding: 17px 124px 17px 48px;
+      border-radius: 9999px; border: 2px solid var(--line); outline: none; transition: border-color .25s, box-shadow .25s;
     }
     input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(26,115,232,.13); }
     input:focus ~ .input-lead { color: var(--blue); }
@@ -80,29 +80,28 @@
       width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent;
       color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: .2s;
     }
-    .icon-btn:hover { background: #f1f3f4; color: var(--text); }
+    .icon-btn:hover { background: #f1f3f4; color: var(--text); transform: scale(1.06); }
 
     .segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
-    .seg { height: 7px; border-radius: 9999px; background: #e8eaed; transition: .35s; }
+    .seg { height: 7px; border-radius: 9999px; background: #e8eaed; transition: background .35s ease, transform .3s var(--spring); }
+    .seg.on { transform: scaleY(1.18); }
+
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
-    .stat { background: var(--bg); padding: 14px 16px; border-radius: 18px; }
+    .stat { background: var(--bg); padding: 14px 16px; border-radius: 18px; transition: transform .2s; }
+    .stat:hover { transform: translateY(-2px); }
     .stat small { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
     .stat strong { font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
 
     .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
-    .scen { border: 1px solid #eceef1; border-radius: 14px; padding: 10px 14px; font-size: .82rem; }
+    .scen { border: 1px solid #eceef1; border-radius: 14px; padding: 10px 14px; font-size: .82rem; background: #fff; }
     .scen span { display: block; color: var(--muted); font-size: .74rem; }
     .scen b { font-weight: 700; }
-
-    .leak-bar { display: none; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; font-size: .87rem; font-weight: 600; margin-bottom: 14px; }
-    .leak-bar.danger { display: flex; background: var(--red-soft); color: #c5221f; }
-    .leak-bar.safe { display: flex; background: var(--green-soft); color: #137333; }
 
     .matches { display: none; background: var(--yellow-soft); border: 1px solid #fde293; border-radius: 18px; padding: 14px 16px; margin-bottom: 16px; }
     .matches.show { display: block; animation: pop .25s ease-out; }
     .matches-head { display: flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; color: #b06000; margin-bottom: 8px; }
     .tokens { display: flex; flex-wrap: wrap; gap: 7px; }
-    .token { background: #fff; border: 1px solid #fbbc04; border-radius: 12px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 6px; }
+    .token { background: #fff; border: 1px solid #fbbc04; border-radius: 12px; padding: 5px 10px; display: inline-flex; align-items: center; gap: 6px; animation: pop .25s var(--spring); }
     .token code { font-weight: 700; font-size: .88rem; }
     .tag { font-size: .71rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; }
     .tag-red { background: var(--red-soft); color: #c5221f; }
@@ -111,12 +110,16 @@
 
     .tip { background: var(--blue-soft); color: #174ea6; padding: 13px 16px; border-radius: 16px; font-size: .9rem; display: flex; align-items: center; gap: 10px; }
     .gen-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid #f1f3f4; }
+    .len-pills { display: inline-flex; background: #f1f3f4; padding: 3px; border-radius: 9999px; gap: 2px; }
+    .len-btn { border: none; background: transparent; color: var(--muted); font-family: inherit; font-size: .78rem; font-weight: 700; padding: 5px 11px; border-radius: 9999px; cursor: pointer; transition: .2s; }
+    .len-btn.active { background: #fff; color: var(--blue); box-shadow: 0 1px 3px rgba(60,64,67,.15); }
 
     .more-trigger { text-align: center; margin-top: 26px; }
+    .more-trigger svg { transition: transform .3s var(--spring); }
     .drawer { display: none; margin-top: 22px; flex-direction: column; gap: 16px; animation: fadeUp .35s ease-out; }
     .drawer.open { display: flex; }
     .info-block { background: #fff; border-radius: 24px; padding: 24px 28px; border: 1px solid #eceef1; box-shadow: var(--shadow-sm); }
-    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.18rem; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
+    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.16rem; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
     .info-block p, .info-block li { color: var(--muted); font-size: .92rem; }
     .info-block p + p { margin-top: 8px; }
     .info-block ul { padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
@@ -139,8 +142,8 @@
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
     footer { text-align: center; padding: 20px; font-size: .83rem; color: var(--muted); background: #fff; border-top: 1px solid #eceef1; }
     @media (max-width: 640px) { .stats, .scenarios { grid-template-columns: 1fr; } .card { padding: 22px 18px; } }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.93); } to { opacity: 1; transform: scale(1); } }
   </style>
 </head>
 <body>
@@ -150,26 +153,22 @@
         <div class="dots"><span></span><span></span><span></span><span></span></div>
         professorfilou
       </a>
-      <button type="button" class="btn btn-soft" onclick="checkHIBP()">
-        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg>
-        Datenleck-Check (k-Anonymity)
-      </button>
+      <span class="badge-local">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        100% Offline im Browser
+      </span>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="pill">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-        100% lokal im Browser – Keine Übertragung, keine Speicherung
-      </div>
       <h1>Wie sicher ist mein Passwort?</h1>
-      <p>Multi-Algorithmus-Analyse mit <strong>zxcvbn</strong>, deutscher Wort-Segmentierung, QWERTZ-Mustererkennung, Entropie-Rechner und optionalem Datenleck-Abgleich.</p>
+      <p>Echtzeit-Analyse mit <strong>zxcvbn</strong>, deutscher Wort-Segmentierung, Leetspeak-Decoder, QWERTZ-Musterprüfung und Shannon-Entropie.</p>
     </section>
 
     <section class="card">
       <div class="input-box">
-        <input type="password" id="pw" placeholder="Passwort eingeben (z. B. hallowiegehts oder P4s5w0rt!)..." autocomplete="off" spellcheck="false" />
+        <input type="password" id="pw" placeholder="Passwort eingeben..." autocomplete="off" spellcheck="false" />
         <span class="input-lead">
           <svg viewBox="0 0 24 24"><path d="M12.65 10C11.83 7.67 9.61 6 7 6c-3.31 0-6 2.69-6 6s2.69 6 6 6c2.61 0 4.83-1.67 5.65-4H17v4h4v-4h2v-4H12.65zM7 14c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
         </span>
@@ -202,8 +201,6 @@
         <div class="scen"><span>Online-Login (mit Sperre)</span><b id="tThrottled">–</b></div>
       </div>
 
-      <div class="leak-bar" id="leakBar"></div>
-
       <div class="matches" id="matchBox">
         <div class="matches-head">
           <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
@@ -214,21 +211,23 @@
 
       <div class="tip">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-        <span id="tip">Gib ein Passwort ein oder klicke unten auf „Wie funktioniert der Check &amp; mehr Infos“, um live zu sehen, wie die Algorithmen arbeiten.</span>
+        <span id="tip">Gib ein Passwort ein, um die lokale Analyse in Echtzeit zu starten.</span>
       </div>
 
       <div class="gen-row">
-        <span style="font-size:.85rem;color:var(--muted);font-weight:500;">Passwort-Generator:</span>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft" onclick="genPhrase()">
-            <svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9z"/></svg>
-            Merkbarer Satz
-          </button>
-          <button type="button" class="btn btn-blue" onclick="genRand()">
-            <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
-            Zufall (16 Zeichen)
-          </button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="font-size:.84rem;color:var(--muted);font-weight:600;">Zufalls-Länge:</span>
+          <div class="len-pills" id="lenPills">
+            <button type="button" class="len-btn" data-len="12">12</button>
+            <button type="button" class="len-btn active" data-len="16">16</button>
+            <button type="button" class="len-btn" data-len="20">20</button>
+            <button type="button" class="len-btn" data-len="24">24</button>
+          </div>
         </div>
+        <button type="button" class="btn btn-blue" onclick="genRand(event)">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+          Zufalls-Passwort generieren
+        </button>
       </div>
     </section>
     <div class="more-trigger">
@@ -248,19 +247,19 @@
         <div class="pipeline">
           <div class="pipe-step">
             <div class="pipe-head"><strong>1. Wort-Segmentierung</strong><span class="pipe-status" id="st-seg">Bereit</span></div>
-            <p>Zerlegt zusammengesetzte Wörter wie <code>hallowiegehts</code> oder rückwärts geschriebene Begriffe (<code>trowssap</code>).</p>
+            <p>Zerlegt zusammengesetzte Wörter sowie rückwärts geschriebene Begriffe in ihre Bestandteile.</p>
           </div>
           <div class="pipe-step">
             <div class="pipe-head"><strong>2. Leetspeak-Decoder</strong><span class="pipe-status" id="st-leet">Bereit</span></div>
-            <p>Wandelt <code>a→4</code>, <code>e→3</code>, <code>i→1</code>, <code>o→0</code>, <code>s→5</code> zurück und entlarvt Schein-Komplexität.</p>
+            <p>Wandelt Ersetzungen wie <code>a→4</code>, <code>e→3</code>, <code>i→1</code>, <code>o→0</code>, <code>s→5</code> zurück und entlarvt Schein-Komplexität.</p>
           </div>
           <div class="pipe-step">
             <div class="pipe-head"><strong>3. QWERTZ-Graph</strong><span class="pipe-status" id="st-qwertz">Bereit</span></div>
-            <p>Erkennt benachbarte Tastenfolgen auf deutschen Tastaturen wie <code>qwertz</code>, <code>asdfgh</code> oder <code>yxcvbn</code>.</p>
+            <p>Erkennt benachbarte Tastenfolgen auf deutschen Tastaturen (z. B. <code>qwertz</code>, <code>asdfgh</code>, <code>yxcvbn</code>).</p>
           </div>
           <div class="pipe-step">
             <div class="pipe-head"><strong>4. zxcvbn &amp; 9 Datenbanken</strong><span class="pipe-status" id="st-zxc">Bereit</span></div>
-            <p>Prüft gegen über 30.000 englische/deutsche Wörter, Vornamen, Nachnamen, Jahreszahlen &amp; Leak-Listen.</p>
+            <p>Prüft gegen über 30.000 englische/deutsche Wörter, Vornamen, Nachnamen, Jahreszahlen &amp; bekannte Wortlisten.</p>
           </div>
         </div>
       </div>
@@ -268,22 +267,22 @@
       <div class="info-block">
         <h2>
           <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-          Datenschutz &amp; Warum nichts gespeichert wird
+          Datenschutz – Warum nichts gespeichert oder gesendet wird
         </h2>
-        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die Berechnung ausschließlich in JavaScript auf deinem Gerät stattfindet. Eine strenge <code>Content-Security-Policy (CSP)</code> verbietet dem Browser zudem technisch, Formulardaten abzusenden.</p>
-        <p>Beim optionalen <strong>Datenleck-Check</strong> wird per <strong>k-Anonymity</strong> nur ein 5-stelliger <code>SHA-1</code>-Präfix an die Have-I-Been-Pwned-API gesendet – niemals dein Passwort oder der vollständige Hash.</p>
+        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder zu uns übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die gesamte Berechnung lokal in deinem Browser stattfindet.</p>
+        <p>Eine strenge <code>Content-Security-Policy (connect-src 'none')</code> verbietet der Seite technisch jede Netzwerkverbindung beim Prüfen. Es gibt keinen Server, der deine Eingaben empfangen könnte.</p>
       </div>
 
       <div class="info-block">
         <h2>
           <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          Tipps für gute und merkbare Passwörter
+          Tipps für Passwort-Sicherheit
         </h2>
         <ul>
           <li>Gute und sichere Passwörter muss man sich auch merken können.</li>
-          <li>Für Menschen kryptische Passwörter wie <code>zXcv6n!</code> sind für aktuelle Hardware in weniger als <strong>2 Tagen</strong> geknackt.</li>
-          <li>Ein ganzer Satz ist einfach zu merken und deutlich sicherer: <code>MeinPasswortistgut&amp;sicher</code> oder ein zufälliger Satz aus mehreren Wörtern mit Sonderzeichen und Zahl.</li>
-          <li>Auch starke Passwörter sollte man nicht für mehrere Konten gleichzeitig nutzen.</li>
+          <li>Für Menschen kryptische Passwörter mit wenigen Zeichen sind für aktuelle Grafikkarten oft in weniger als <strong>2 Tagen</strong> geknackt.</li>
+          <li>Länge schlägt Komplexität: Ein langer, selbst ausgedachter Satz aus mehreren unzusammenhängenden Wörtern ist leicht zu merken und braucht extrem viel Rechenzeit.</li>
+          <li>Auch gute und starke Passwörter sollte man nicht für mehrere Dienste gleichzeitig verwenden.</li>
         </ul>
       </div>
 
@@ -297,7 +296,7 @@
           <li><code>deutsch</code> &amp; <code>english</code>: die häufigsten deutschen und englischen Wörter.</li>
           <li><code>vornamenm</code> / <code>vornamenf</code> / <code>nachnamen</code>: häufige deutsche Vor- und Nachnamen.</li>
           <li><code>male_names</code> / <code>female_names</code> / <code>surnames</code>: englische Vor- und Nachnamen.</li>
-          <li><code>passwords</code>: häufig verwendete Passwörter sowie <code>l33t subs</code> (<code>P4s5w0rt!</code>).</li>
+          <li><code>passwords</code>: häufig verwendete Passwörter sowie <code>l33t subs</code> (Ersetzung von Buchstaben durch Ziffern).</li>
         </ul>
       </div>
     </section>
@@ -313,9 +312,9 @@
     const pw = document.getElementById('pw'), timeEl = document.getElementById('time'),
           labelEl = document.getElementById('label'), entropyEl = document.getElementById('entropy'),
           tWlan = document.getElementById('tWlan'), tOnline = document.getElementById('tOnline'),
-          tThrottled = document.getElementById('tThrottled'), leakBar = document.getElementById('leakBar'),
-          matchBox = document.getElementById('matchBox'), tokensEl = document.getElementById('tokens'),
-          tipEl = document.getElementById('tip'), segs = document.querySelectorAll('.seg');
+          tThrottled = document.getElementById('tThrottled'), matchBox = document.getElementById('matchBox'),
+          tokensEl = document.getElementById('tokens'), tipEl = document.getElementById('tip'),
+          segs = document.querySelectorAll('.seg');
 
     const EYE_OPEN = '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
     const EYE_OFF = '<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
@@ -435,15 +434,14 @@
 
     function check(val) {
       tokensEl.innerHTML = '';
-      leakBar.className = 'leak-bar';
 
       if (!val) {
-        segs.forEach(s => s.style.background = '#e8eaed');
+        segs.forEach(s => { s.style.background = '#e8eaed'; s.classList.remove('on'); });
         timeEl.textContent = '–'; labelEl.textContent = 'Warte auf Eingabe';
         labelEl.style.color = 'var(--text)'; entropyEl.textContent = '0 Bit';
         tWlan.textContent = '–'; tOnline.textContent = '–'; tThrottled.textContent = '–';
         matchBox.classList.remove('show');
-        tipEl.textContent = 'Gib ein Passwort ein oder klicke unten auf „Wie funktioniert der Check & mehr Infos“, um live zu sehen, wie die Algorithmen arbeiten.';
+        tipEl.textContent = 'Gib ein Passwort ein, um die lokale Analyse in Echtzeit zu starten.';
         ['st-seg','st-leet','st-qwertz','st-zxc'].forEach(id => setPipe(id, null, 'Bereit'));
         return;
       }
@@ -510,35 +508,14 @@
       ];
       const lv = levels[Math.min(4, Math.max(0, score))];
 
-      segs.forEach((s, idx) => s.style.background = idx < lv ? lv : '#e8eaed');
+      segs.forEach((s, idx) => {
+        const active = idx < lv;
+        s.style.background = active ? lv : '#e8eaed';
+        s.classList.toggle('on', active);
+      });
       labelEl.textContent = lv;
       labelEl.style.color = lv === 'var(--yellow)' ? '#b06000' : lv;
       tipEl.textContent = lv;
-    }
-
-    async function checkHIBP() {
-      const val = pw.value;
-      if (!val) { tipEl.textContent = 'Bitte gib zuerst ein Passwort ein, um es gegen Datenlecks zu prüfen.'; return; }
-      const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(val));
-      const hash = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-      const prefix = hash.slice(0, 5), suffix = hash.slice(5);
-
-      try {
-        const res = await fetch(`https://pwnedpasswords.com{prefix}`);
-        const text = await res.text();
-        const hit = text.split('\n').find(line => line.startsWith(suffix));
-        if (hit) {
-          const count = parseInt(hit.split(':'), 10).toLocaleString('de-DE');
-          leakBar.className = 'leak-bar danger';
-          leakBar.textContent = `Warnung: Dieses Passwort wurde ${count}-mal in bekannten Datenlecks gefunden!`;
-        } else {
-          leakBar.className = 'leak-bar safe';
-          leakBar.textContent = 'Entwarnung: In keinem bekannten Datenleck gefunden (k-Anonymity Prüfung).';
-        }
-      } catch {
-        leakBar.className = 'leak-bar danger';
-        leakBar.textContent = 'Offline-Modus: Datenleck-Abgleich derzeit nicht erreichbar.';
-      }
     }
 
     function toggleInfos() {
@@ -547,6 +524,29 @@
       document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Wie funktioniert der Check & mehr Infos nachlesen';
       document.getElementById('moreIcon').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
       if (open) drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    let genLen = 16;
+    document.querySelectorAll('.len-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.len-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        genLen = parseInt(btn.dataset.len, 10);
+      };
+    });
+
+    function genRand(e) {
+      if (e && e.currentTarget) {
+        const b = e.currentTarget, r = document.createElement('span'), d = Math.max(b.clientWidth, b.clientHeight);
+        r.style.width = r.style.height = d + 'px';
+        r.style.left = (e.clientX - b.getBoundingClientRect().left - d/2) + 'px';
+        r.style.top = (e.clientY - b.getBoundingClientRect().top - d/2) + 'px';
+        r.className = 'ripple'; b.appendChild(r); setTimeout(() => r.remove(), 550);
+      }
+      const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
+      const a = new Uint32Array(genLen); crypto.getRandomValues(a);
+      pw.type = 'text'; document.getElementById('eyeIcon').innerHTML = EYE_OFF;
+      pw.value = Array.from(a, x => c[x % c.length]).join(''); check(pw.value);
     }
 
     pw.addEventListener('input', () => check(pw.value));
@@ -561,25 +561,6 @@
       navigator.clipboard.writeText(pw.value);
       const t = document.getElementById('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200);
     };
-
-    function genPhrase() {
-      const start = ['Morgens', 'Abends', 'Manchmal', 'Freitags', 'Heimlich', 'Ploetzlich', 'Sonntags'];
-      const subj  = ['tanzt-ein-Pinguin', 'trinkt-mein-Kater', 'fliegt-eine-Schildkroete', 'backt-der-Astronaut', 'singt-ein-Roboter', 'kauft-ein-Koala'];
-      const obj   = ['heissen-Kakao', 'auf-dem-Mond', 'bunte-Brezeln', 'im-Regenwald', 'unter-dem-Sofa', 'drei-Ananas'];
-      const syms  = ['!', '#', '&', '?', '+', '*'];
-      const pick  = arr => arr[Math.floor(Math.random() * arr.length)];
-
-      const phrase = `${pick(start)}-${pick(subj)}-${pick(obj)}${pick(syms)}${Math.floor(10 + Math.random() * 89)}`;
-      pw.type = 'text'; document.getElementById('eyeIcon').innerHTML = EYE_OFF;
-      pw.value = phrase; check(phrase);
-    }
-
-    function genRand() {
-      const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
-      const a = new Uint32Array(16); crypto.getRandomValues(a);
-      pw.type = 'text'; document.getElementById('eyeIcon').innerHTML = EYE_OFF;
-      pw.value = Array.from(a, x => c[x % c.length]).join(''); check(pw.value);
-    }
   </script>
 </body>
 </html>
