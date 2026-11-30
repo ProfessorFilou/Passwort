@@ -267,7 +267,7 @@
         <ul>
           <li>Gute und sichere Passwörter muss man sich auch merken können.</li>
           <li>Für Menschen kryptische Passwörter mit wenigen Zeichen (beispielsweise <code>zXcv6n!</code>) sind für aktuelle Computer in weniger als <strong>2 Tagen</strong> geknackt.</li>
-          <li>Ein ganzer Satz ist einfach zu merken und als Passwort sehr gut geeignet: <code>MeinPasswortistgut&amp;sicher</code> ist deutlich schwerer herauszufinden.</li>
+          <li>Länge schlägt Komplexität: Ein ungewöhnlicher Satz aus unzusammenhängenden Wörtern mit Sonderzeichen und Zahl (z. B. <code>Kaktus-trinkt-7-Espresso!</code>) ist leicht zu merken und braucht extrem viel Rechenzeit.</li>
           <li>Auch gute und starke Passwörter sollte man nicht für mehrere Dienste gleichzeitig verwenden.</li>
         </ul>
       </div>
@@ -457,16 +457,18 @@
         const covered = segHits.reduce((a, b) => a + b.text.length, 0);
         const rest = Math.max(0, val.length - covered);
         guesses = Math.min(guesses, Math.pow(1500, segHits.length) * Math.pow(45, rest));
-        if (covered >= val.length * 0.7 && segHits.length <= 3) {
-          score = Math.min(score, segHits.length >= 3 && val.length >= 16 ? 2 : 1);
-        }
       }
       if (qwertzHit && qwertzHit.length >= val.length * 0.6) {
         guesses = Math.min(guesses, 5000);
-        score = 0;
       }
 
-      timeEl.textContent = fmtTime(guesses / 1e11);
+      const crackSec = guesses / 1e11;
+      if (crackSec < 60) score = Math.min(score, 0);
+      else if (crackSec < 86400 * 30) score = Math.min(score, 1);
+      else if (crackSec < 31557600 * 5) score = Math.min(score, 2);
+      else if (crackSec < 31557600 * 500) score = Math.min(score, 3);
+
+      timeEl.textContent = fmtTime(crackSec);
       entropyEl.textContent = shannonEntropy(val) + ' Bit';
 
       const findings = [];
