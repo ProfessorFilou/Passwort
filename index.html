@@ -12,92 +12,135 @@
     :root {
       --bg: #f8f9fa; --card: #ffffff; --text: #202124; --muted: #5f6368; --line: #dadce0;
       --blue: #1a73e8; --blue-h: #1557b0; --blue-soft: #e8f0fe;
-      --red: #ea4335; --yellow: #fbbc04; --green: #34a853;
-      --shadow: 0 8px 24px rgba(60, 64, 67, 0.12);
+      --red: #ea4335; --red-soft: #fce8e6;
+      --yellow: #fbbc04; --yellow-soft: #fef7e0;
+      --green: #34a853; --green-soft: #e6f4ea;
+      --shadow-sm: 0 1px 2px rgba(60,64,67,.1), 0 1px 3px 1px rgba(60,64,67,.06);
+      --shadow-lg: 0 12px 32px rgba(60,64,67,.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
       background: var(--bg); color: var(--text); line-height: 1.55;
       min-height: 100vh; display: flex; flex-direction: column;
     }
+    svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e8eaed; padding: 14px 20px;
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e8eaed; padding: 14px 22px;
     }
-    .nav { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--text); }
+    .nav { max-width: 980px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.42rem; font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -.02em; }
     .dots { display: flex; gap: 4px; }
-    .dots span { width: 9px; height: 9px; border-radius: 50%; animation: bounce 2.6s infinite ease-in-out; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; animation: float 2.8s infinite ease-in-out; }
     .dots span:nth-child(1) { background: var(--blue); }
     .dots span:nth-child(2) { background: var(--red); animation-delay: .15s; }
     .dots span:nth-child(3) { background: var(--yellow); animation-delay: .3s; }
     .dots span:nth-child(4) { background: var(--green); animation-delay: .45s; }
-    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
     .btn {
-      border: none; border-radius: 9999px; font-family: inherit; font-weight: 600; font-size: 0.9rem;
-      padding: 10px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-      transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, box-shadow .2s;
+      position: relative; overflow: hidden; border: none; border-radius: 9999px;
+      font-family: inherit; font-weight: 600; font-size: .9rem; padding: 10px 20px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      transition: transform .22s cubic-bezier(.34,1.56,.64,1), background .2s, box-shadow .2s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn:active { transform: scale(0.95); }
+    .btn:active { transform: scale(.96); }
     .btn-blue { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(26,115,232,.28); }
-    .btn-blue:hover { background: var(--blue-h); }
+    .btn-blue:hover { background: var(--blue-h); box-shadow: 0 4px 14px rgba(26,115,232,.36); }
     .btn-soft { background: var(--blue-soft); color: var(--blue); }
     .btn-soft:hover { background: #d2e3fc; }
+    .ripple {
+      position: absolute; border-radius: 50%; transform: scale(0);
+      background: rgba(255,255,255,.45); animation: ripple .55s linear; pointer-events: none;
+    }
+    .btn-soft .ripple { background: rgba(26,115,232,.2); }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
 
-    main { max-width: 860px; width: 100%; margin: 0 auto; padding: 36px 18px 60px; flex: 1; }
-    .hero { text-align: center; margin-bottom: 28px; animation: fadeUp .5s ease-out; }
-    .pill { display: inline-block; background: #e6f4ea; color: #137333; padding: 6px 16px; border-radius: 9999px; font-size: 0.83rem; font-weight: 600; margin-bottom: 14px; }
-    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 8px; }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+    main { max-width: 880px; width: 100%; margin: 0 auto; padding: 38px 18px 64px; flex: 1; }
+    .hero { text-align: center; margin-bottom: 30px; animation: fadeUp .5s ease-out; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--green-soft);
+      color: #137333; padding: 6px 16px; border-radius: 9999px; font-size: .83rem; font-weight: 600; margin-bottom: 14px;
+    }
+    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.95rem, 4vw, 2.75rem); letter-spacing: -.03em; margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 620px; margin: 0 auto; }
 
     .card {
-      background: var(--card); border-radius: 28px; padding: 28px; box-shadow: var(--shadow);
+      background: var(--card); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg);
       border: 1px solid #e8eaed; margin-bottom: 28px; animation: fadeUp .65s ease-out;
     }
-    .input-box { position: relative; margin-bottom: 16px; }
+    .input-box { position: relative; margin-bottom: 18px; }
+    .input-lead { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: color .2s; }
     input[type="password"], input[type="text"] {
-      width: 100%; font-size: 1.2rem; padding: 17px 100px 17px 22px;
+      width: 100%; font-size: 1.18rem; font-weight: 500; padding: 17px 128px 17px 50px;
       border-radius: 9999px; border: 2px solid var(--line); outline: none; transition: .25s;
     }
     input:focus { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(26,115,232,.14); }
-    .actions { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; gap: 4px; }
-    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent; cursor: pointer; font-size: 1.05rem; transition: .2s; }
-    .icon-btn:hover { background: #f1f3f4; transform: scale(1.1); }
+    input:focus ~ .input-lead { color: var(--blue); }
+    .actions { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; gap: 2px; }
+    .icon-btn {
+      width: 38px; height: 38px; border-radius: 50%; border: none; background: transparent;
+      color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .icon-btn:hover { background: #f1f3f4; color: var(--text); transform: scale(1.08); }
 
-    .bar-bg { height: 10px; background: #e8eaed; border-radius: 9999px; overflow: hidden; margin-bottom: 20px; }
-    .bar-fill { height: 100%; width: 0%; border-radius: 9999px; background: var(--red); transition: width .45s cubic-bezier(.22,1,.36,1), background .35s; }
+    /* 4-Segment Google Meter */
+    .segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 20px; }
+    .seg { height: 8px; border-radius: 9999px; background: #e8eaed; transition: background .35s ease, transform .3s ease; }
+    .seg.active { transform: scaleY(1.15); }
 
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px; }
-    .stat { background: var(--bg); padding: 15px 18px; border-radius: 20px; }
-    .stat small { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--bg); padding: 15px 18px; border-radius: 20px; transition: transform .2s; }
+    .stat:hover { transform: translateY(-2px); }
+    .stat small { display: block; font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
     .stat strong { font-family: 'Outfit', sans-serif; font-size: 1.32rem; }
 
-    .matches { display: none; background: var(--bg); border-radius: 20px; padding: 16px; margin-bottom: 16px; }
+    /* Live Kriterien-Pills */
+    .checks { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chk {
+      display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600;
+      padding: 5px 13px; border-radius: 9999px; background: #f1f3f4; color: var(--muted); transition: .25s;
+    }
+    .chk svg { width: 15px; height: 15px; }
+    .chk.ok { background: var(--green-soft); color: #137333; }
+
+    /* Wörterbuch-Treffer */
+    .matches { display: none; background: var(--yellow-soft); border: 1px solid #fde293; border-radius: 20px; padding: 16px; margin-bottom: 18px; }
     .matches.show { display: block; animation: pop .25s ease-out; }
-    .tokens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .token { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px; animation: pop .25s cubic-bezier(.34,1.56,.64,1); }
-    .tag { display: inline-block; font-size: 0.74rem; font-weight: 600; padding: 2px 9px; border-radius: 9999px; margin-top: 4px; margin-right: 4px; }
-    .tag-red { background: #fce8e6; color: #c5221f; }
-    .tag-yel { background: #fef7e0; color: #b06000; }
-    .tag-blu { background: #e8f0fe; color: #1967d2; }
+    .matches-head { display: flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: #b06000; margin-bottom: 10px; }
+    .tokens { display: flex; flex-wrap: wrap; gap: 8px; }
+    .token { background: #fff; border: 1px solid #fbbc04; border-radius: 14px; padding: 7px 12px; display: inline-flex; align-items: center; gap: 8px; animation: pop .25s cubic-bezier(.34,1.56,.64,1); }
+    .token code { font-weight: 700; font-size: .92rem; }
+    .tag { font-size: .74rem; font-weight: 700; padding: 2px 9px; border-radius: 9999px; }
+    .tag-red { background: var(--red-soft); color: #c5221f; }
+    .tag-yel { background: var(--yellow-soft); color: #b06000; border: 1px solid #fbbc04; }
+    .tag-blu { background: var(--blue-soft); color: #1967d2; }
 
-    .tip { background: var(--blue-soft); color: #174ea6; padding: 13px 16px; border-radius: 16px; font-size: 0.92rem; }
-    .gen-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid #f1f3f4; }
+    .tip { background: var(--blue-soft); color: #174ea6; padding: 14px 18px; border-radius: 16px; font-size: .92rem; display: flex; align-items: center; gap: 10px; }
+    .gen-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid #f1f3f4; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .info { background: #fff; padding: 22px; border-radius: 20px; border: 1px solid #e8eaed; transition: transform .25s; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .info { background: #fff; padding: 22px; border-radius: 20px; border: 1px solid #e8eaed; box-shadow: var(--shadow-sm); transition: transform .25s; }
     .info:hover { transform: translateY(-3px); }
-    .info h3 { font-family: 'Outfit', sans-serif; margin-bottom: 6px; font-size: 1.1rem; }
-    .info p { font-size: 0.9rem; color: var(--muted); }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(70px); background: #202124; color: #fff; padding: 10px 22px; border-radius: 9999px; opacity: 0; transition: .3s; }
+    .info-icon { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .info h3 { font-family: 'Outfit', sans-serif; margin-bottom: 6px; font-size: 1.08rem; }
+    .info p { font-size: .9rem; color: var(--muted); }
+    .info code { background: #f1f3f4; padding: 2px 6px; border-radius: 6px; font-size: .84rem; color: var(--text); }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px);
+      background: #202124; color: #fff; padding: 11px 22px; border-radius: 9999px;
+      display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; opacity: 0; transition: .3s; z-index: 50;
+    }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-    footer { text-align: center; padding: 20px; font-size: 0.85rem; color: var(--muted); background: #fff; border-top: 1px solid #e8eaed; }
+    footer { text-align: center; padding: 20px; font-size: .85rem; color: var(--muted); background: #fff; border-top: 1px solid #e8eaed; }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes pop { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+    @keyframes pop { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
   </style>
 </head>
 <body>
@@ -107,72 +150,127 @@
         <div class="dots"><span></span><span></span><span></span><span></span></div>
         professorfilou
       </a>
-      <button class="btn btn-soft" onclick="genPhrase()">✨ Satz-Generator</button>
+      <button type="button" class="btn btn-soft" onclick="genPhrase(event)">
+        <svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12l-5.5-2.5z"/></svg>
+        Satz-Generator
+      </button>
     </div>
   </header>
 
+  <main>
     <section class="hero">
-      <div class="pill">🔒 100% lokal im Browser – Keine Übertragung an Server!</div>
+      <div class="pill">
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        100% lokal im Browser – Keine Übertragung an Server
+      </div>
       <h1>Wie sicher ist mein Passwort?</h1>
-      <p>Prüft dein Passwort lokal mit Wörterbüchern, Namensdatenbanken und Leetspeak-Erkennung.</p>
+      <p>Prüft dein Passwort in Echtzeit lokal gegen deutsche &amp; englische Wörterbücher, Namens-Datenbanken, Leetspeak-Regeln und Tastaturwege.</p>
     </section>
 
     <section class="card">
       <div class="input-box">
-        <input type="password" id="pw" placeholder="Passwort eingeben (z.B. P4s5w0rt! oder Thomas1990)..." autocomplete="off" />
+        <input type="password" id="pw" placeholder="Passwort eingeben (z. B. P4s5w0rt! oder Thomas1990)..." autocomplete="off" spellcheck="false" />
+        <span class="input-lead">
+          <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </span>
         <div class="actions">
-          <button class="icon-btn" id="visBtn" title="Anzeigen">👁️</button>
-          <button class="icon-btn" id="cpyBtn" title="Kopieren">📋</button>
+          <button type="button" class="icon-btn" id="clrBtn" title="Eingabe löschen" aria-label="Löschen">
+            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="visBtn" title="Anzeigen / Verbergen" aria-label="Sichtbarkeit">
+            <svg id="eyeIcon" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          </button>
+          <button type="button" class="icon-btn" id="cpyBtn" title="In Zwischenablage kopieren" aria-label="Kopieren">
+            <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+      <div class="segments" id="segments">
+        <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+      </div>
 
       <div class="stats">
-        <div class="stat"><small>Knack-Zeit</small><strong id="time">–</strong></div>
-        <div class="stat"><small>Bewertung</small><strong id="label">Warte auf Eingabe</strong></div>
-        <div class="stat"><small>Versuche</small><strong id="tries">0</strong></div>
+        <div class="stat"><small>Knack-Zeit (Offline-GPU)</small><strong id="time">–</strong></div>
+        <div class="stat"><small>Sicherheitsstufe</small><strong id="label">Warte auf Eingabe</strong></div>
+        <div class="stat"><small>Benötigte Versuche</small><strong id="tries">0</strong></div>
+      </div>
+
+      <div class="checks">
+        <span class="chk" id="c-len"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Mind. 12 Zeichen</span>
+        <span class="chk" id="c-up"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Großbuchstaben</span>
+        <span class="chk" id="c-low"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Kleinbuchstaben</span>
+        <span class="chk" id="c-num"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Zahlen</span>
+        <span class="chk" id="c-sym"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Sonderzeichen</span>
       </div>
 
       <div class="matches" id="matchBox">
-        <strong style="font-size:0.85rem;color:var(--muted);">🔍 Gefundene Wörterbuch- &amp; Muster-Treffer:</strong>
+        <div class="matches-head">
+          <svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+          Erkannte Wörterbuch- &amp; Muster-Treffer:
+        </div>
         <div class="tokens" id="tokens"></div>
       </div>
 
-      <div class="tip" id="tip">💡 Tipp: Ein ganzer Satz aus mehreren Wörtern ist leichter zu merken und sicherer als kurze Sonderzeichen-Mixe.</div>
+      <div class="tip">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span id="tip">Tipp: Ein ganzer Satz aus mehreren unzusammenhängenden Wörtern ist leichter zu merken und sicherer als kurze Sonderzeichen-Mixe.</span>
+      </div>
 
       <div class="gen-row">
-        <span style="font-size:0.86rem;color:var(--muted);">Sicheres Passwort erstellen:</span>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn btn-soft" onclick="genPhrase()">🧠 Merkbarer Satz</button>
-          <button class="btn btn-blue" onclick="genRand()">🎲 Zufall (16 Zeichen)</button>
+        <span style="font-size:.86rem;color:var(--muted);font-weight:500;">Sicheres Beispiel erzeugen:</span>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" onclick="genPhrase(event)">
+            <svg viewBox="0 0 24 24"><path d="M19 9l1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25L19 9z"/></svg>
+            Merkbarer Satz
+          </button>
+          <button type="button" class="btn btn-blue" onclick="genRand(event)">
+            <svg viewBox="0 0 24 24"><path d="M17.65 6.35A7.958 7.958 0 0012 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08A5.99 5.99 0 0112 18c-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            Zufall (16 Zeichen)
+          </button>
         </div>
       </div>
     </section>
 
     <section class="grid">
       <div class="info">
-        <h3>📏 Länge schlägt Kryptik</h3>
-        <p>Kurze Passwörter wie <code>zXcv6n!</code> sind in unter 2 Tagen geknackt. Sätze wie <code>MeinPasswortistgut&amp;sicher</code> brauchen Jahrhunderte.</p>
+        <div class="info-icon" style="background:var(--blue-soft);color:var(--blue);">
+          <svg viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 10H3V8h2v4h2V8h2v4h2V8h2v4h2V8h2v4h2V8h2v8z"/></svg>
+        </div>
+        <h3>Länge schlägt Kryptik</h3>
+        <p>Kurze Passwörter wie <code>zXcv6n!</code> sind in unter 2 Tagen geknackt. Ein Satz wie <code>MeinPasswortistgut&amp;sicher</code> braucht Jahrhunderte.</p>
       </div>
       <div class="info">
-        <h3>🕵️ Leetspeak reicht nicht</h3>
-        <p>Ersetzungen wie <code>P4s5w0rt!</code> (<code>a→4</code>, <code>s→5</code>, <code>o→0</code>) werden von modernen Knack-Tools sofort erkannt.</p>
+        <div class="info-icon" style="background:var(--red-soft);color:var(--red);">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </div>
+        <h3>Leetspeak reicht nicht</h3>
+        <p>Ersetzungen wie <code>P4s5w0rt!</code> (<code>a→4</code>, <code>s→5</code>, <code>o→0</code>) werden von modernen Angreifer-Tools sofort erkannt.</p>
       </div>
       <div class="info">
-        <h3>📚 Geprüfte Datenbanken</h3>
-        <p>Prüfung gegen <strong>deutsch</strong>, <strong>english</strong>, <strong>vornamen</strong>, <strong>nachnamen</strong>, <strong>passwords</strong> &amp; Tastaturwege.</p>
+        <div class="info-icon" style="background:var(--green-soft);color:var(--green);">
+          <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+        </div>
+        <h3>9 Wörterbuch-Datenbanken</h3>
+        <p>Prüfung gegen <strong>deutsch</strong>, <strong>english</strong>, <strong>vornamen</strong>, <strong>nachnamen</strong>, <strong>passwords</strong> &amp; <code>QWERTZ</code>-Tastaturwege.</p>
       </div>
     </section>
   </main>
 
-  <footer>© 2026 <strong>professorfilou</strong> · Lokale Passwort-Analyse · 100% Datenschutz</footer>
-  <div class="toast" id="toast">Kopiert!</div>
+  <footer>© 2026 <strong>professorfilou</strong> · Lokale Passwort-Analyse im Browser · 100% Datenschutz</footer>
+
+  <div class="toast" id="toast">
+    <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+    Passwort in die Zwischenablage kopiert
+  </div>
   <script>
-    const pw = document.getElementById('pw'), bar = document.getElementById('bar'),
-          timeEl = document.getElementById('time'), labelEl = document.getElementById('label'),
-          triesEl = document.getElementById('tries'), matchBox = document.getElementById('matchBox'),
-          tokensEl = document.getElementById('tokens'), tipEl = document.getElementById('tip');
+    const pw = document.getElementById('pw'), timeEl = document.getElementById('time'),
+          labelEl = document.getElementById('label'), triesEl = document.getElementById('tries'),
+          matchBox = document.getElementById('matchBox'), tokensEl = document.getElementById('tokens'),
+          tipEl = document.getElementById('tip'), segs = document.querySelectorAll('.seg');
+
+    const EYE_OPEN = '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
+    const EYE_OFF = '<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46A11.804 11.804 0 001 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
 
     const DICTS = {
       deutsch: ['passwort','geheim','hallo','schatz','liebe','sommer','winter','fruehling','herbst','sonne','mond','sterne','wasser','feuer','baum','blume','garten','haus','auto','schule','arbeit','urlaub','kaffee','kuchen','katze','hund','pferd','vogel','tiger','baer','wolf','fuchs','fussball','bayern','berlin','hamburg','muenchen','koeln','deutschland','europa','leben','glueck','freude','musik','freund','familie','mutter','vater','kinder','montag','freitag','samstag','sonntag','januar','maerz','april','juni','juli','august','oktober','dezember','sicher','computer','internet','telefon','handy','fenster','buch','schwarz','weiss','rot','blau','gruen','gelb','gold','silber','meister','koenig','engel','drache','wald','berg','meer','strand','regen','schnee','wolke','filou','professor','konto','bank'],
@@ -181,9 +279,11 @@
       nachnamen: ['mueller','schmidt','schneider','fischer','weber','meyer','wagner','becker','schulz','hoffmann','schaefer','koch','bauer','richter','klein','wolf','schroeder','neumann','schwarz','zimmermann','braun','krueger','hartmann','lange','werner','schmitz','krause','meier','lehmann','schulze','maier','koehler','herrmann','koenig','walter','huber','kaiser','fuchs','peters','scholz','vogel','keller'],
       passwords: ['123456','123456789','12345678','111111','123123','654321','qwertz','qwerty','qwertzuiop','asdfgh','yxcvbn','zxcvbn','password','passwort','hallo123','schatz1','iloveyou','admin','welcome','dragon','master','sunshine','princess','superman','batman','pokemon']
     };
+
     const ALL_WORDS = Object.values(DICTS).flat();
     const LEET = {'4':'a','@':'a','8':'b','3':'e','6':'g','9':'g','1':'i','!':'i','0':'o','5':'s','$':'s','7':'t','2':'z'};
-    const deLeet = s => s.toLowerCase().split('').map(c => LEET[c] || c).join('');
+    const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
+    const deLeet = s => norm(s).split('').map(c => LEET[c] || c).join('');
 
     function fmtTime(s) {
       if (s < 0.001) return 'Sofort';
@@ -201,23 +301,29 @@
     }
 
     function fmtNum(n) {
-      if (n < 1e3) return Math.round(n);
+      if (n < 1e3) return Math.round(n).toString();
       if (n < 1e6) return (n/1e3).toFixed(1) + ' Tsd.';
       if (n < 1e9) return (n/1e6).toFixed(1) + ' Mio.';
       if (n < 1e12) return (n/1e9).toFixed(1) + ' Mrd.';
       return '> 1 Bio.';
     }
-
     function check(val) {
+      document.getElementById('c-len').classList.toggle('ok', val.length >= 12);
+      document.getElementById('c-up').classList.toggle('ok', /[A-ZÄÖÜ]/.test(val));
+      document.getElementById('c-low').classList.toggle('ok', /[a-zäöüß]/.test(val));
+      document.getElementById('c-num').classList.toggle('ok', /[0-9]/.test(val));
+      document.getElementById('c-sym').classList.toggle('ok', /[^a-zA-ZäöüÄÖÜ0-9]/.test(val));
+
       tokensEl.innerHTML = '';
       if (!val) {
-        bar.style.width = '0%'; timeEl.textContent = '–'; labelEl.textContent = 'Warte auf Eingabe';
+        segs.forEach(s => { s.style.background = '#e8eaed'; s.classList.remove('active'); });
+        timeEl.textContent = '–'; labelEl.textContent = 'Warte auf Eingabe';
         labelEl.style.color = 'var(--text)'; triesEl.textContent = '0'; matchBox.classList.remove('show');
         return;
       }
 
       const z = typeof zxcvbn === 'function' ? zxcvbn(val, ALL_WORDS) : null;
-      const lower = val.toLowerCase(), unleet = deLeet(val), found = [];
+      const lower = norm(val), unleet = deLeet(val), found = [];
 
       for (const [dict, list] of Object.entries(DICTS)) {
         for (const w of list) {
@@ -239,48 +345,73 @@
       found.sort((a,b) => b.t.length - a.t.length).forEach(m => {
         if (seen.has(m.t.toLowerCase())) return;
         seen.add(m.t.toLowerCase());
-        tokensEl.innerHTML += `<div class="token"><code>${m.t}</code><br><span class="tag tag-red">dict: ${m.d}</span>${m.l ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
+        tokensEl.innerHTML += `<div class="token"><code>${m.t}</code><span class="tag tag-red">dict: ${m.d}</span>${m.l ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
       });
 
       if (z && z.sequence) {
         z.sequence.forEach(s => {
           if (s.pattern === 'bruteforce' || seen.has(s.token.toLowerCase())) return;
           const lbl = s.pattern === 'dictionary' ? `dict: ${s.dictionary_name === 'user_inputs' ? 'deutsch/namen' : s.dictionary_name}` : s.pattern;
-          tokensEl.innerHTML += `<div class="token"><code>${s.token}</code><br><span class="tag tag-blu">${lbl}</span>${s.l33t ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
+          tokensEl.innerHTML += `<div class="token"><code>${s.token}</code><span class="tag tag-blu">${lbl}</span>${s.l33t ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
         });
       }
       matchBox.classList.toggle('show', tokensEl.children.length > 0);
 
       const lv = [
-        [15, 'var(--red)', 'Extrem schwach', 'Steht in Wörterbüchern oder ist sofort erraten.'],
-        [35, 'var(--red)', 'Schwach', 'Namen, bekannte Wörter oder Leetspeak reichen nicht aus.'],
-        [58, 'var(--yellow)', 'Mittel', 'Okay für unwichtige Logins, für Banking noch zu kurz.'],
-        [82, 'var(--blue)', 'Stark', 'Gutes Passwort mit wenig vorhersagbaren Mustern.'],
-        [100, 'var(--green)', 'Sehr stark', 'Top! Selbst mit großen Datenbanken extrem schwer zu knacken.']
+        [1, 'var(--red)', 'Sehr schwach', 'Steht in Wörterbüchern oder lässt sich sofort erraten.'],
+        [1, 'var(--red)', 'Schwach', 'Namen, bekannte Wörter oder Leetspeak reichen nicht aus.'],
+        [2, 'var(--yellow)', 'Mittel', 'Okay für einfache Logins, für Banking noch zu kurz.'],
+        [3, 'var(--blue)', 'Stark', 'Gutes Passwort mit wenig vorhersagbaren Mustern.'],
+        [4, 'var(--green)', 'Sehr stark', 'Ausgezeichnet! Selbst mit großen Datenbanken kaum zu knacken.']
       ][Math.min(4, Math.max(0, score))];
 
-      bar.style.width = lv[0] + '%'; bar.style.background = lv[1];
-      labelEl.textContent = lv[2]; labelEl.style.color = lv[1] === 'var(--yellow)' ? '#b06000' : lv[1];
-      tipEl.textContent = '💡 ' + lv[3];
+      segs.forEach((s, idx) => {
+        const on = idx < lv[0];
+        s.style.background = on ? lv[1] : '#e8eaed';
+        s.classList.toggle('active', on);
+      });
+      labelEl.textContent = lv[2];
+      labelEl.style.color = lv[1] === 'var(--yellow)' ? '#b06000' : lv[1];
+      tipEl.textContent = lv[3];
+    }
+
+    function addRipple(e) {
+      if (!e || !e.currentTarget) return;
+      const btn = e.currentTarget, r = document.createElement('span');
+      const d = Math.max(btn.clientWidth, btn.clientHeight);
+      r.style.width = r.style.height = d + 'px';
+      r.style.left = (e.clientX - btn.getBoundingClientRect().left - d/2) + 'px';
+      r.style.top = (e.clientY - btn.getBoundingClientRect().top - d/2) + 'px';
+      r.className = 'ripple'; btn.appendChild(r); setTimeout(() => r.remove(), 550);
     }
 
     pw.addEventListener('input', () => check(pw.value));
-    document.getElementById('visBtn').onclick = () => { pw.type = pw.type === 'password' ? 'text' : 'password'; };
+    document.getElementById('clrBtn').onclick = () => { pw.value = ''; check(''); pw.focus(); };
+    document.getElementById('visBtn').onclick = () => {
+      const hidden = pw.type === 'password';
+      pw.type = hidden ? 'text' : 'password';
+      document.getElementById('eyeIcon').innerHTML = hidden ? EYE_OFF : EYE_OPEN;
+    };
     document.getElementById('cpyBtn').onclick = () => {
       if (!pw.value) return;
       navigator.clipboard.writeText(pw.value);
-      const t = document.getElementById('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000);
+      const t = document.getElementById('toast'); t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200);
     };
 
-    function genPhrase() {
+    function genPhrase(e) {
+      addRipple(e);
       const w = ['Teleskop','Kaktus','Laterne','Kompass','Pinguin','Magnet','Zitrone','Kristall','Planet','Bibliothek','Schokolade','Horizont','Leuchtturm','Komet'];
       const p = () => w[Math.floor(Math.random() * w.length)];
-      pw.type = 'text'; pw.value = `${p()}-${p()}-${p()}#${Math.floor(10 + Math.random()*89)}`; check(pw.value);
+      pw.type = 'text'; document.getElementById('eyeIcon').innerHTML = EYE_OFF;
+      pw.value = `${p()}-${p()}-${p()}#${Math.floor(10 + Math.random()*89)}`; check(pw.value);
     }
-    function genRand() {
+
+    function genRand(e) {
+      addRipple(e);
       const c = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*?';
       const a = new Uint32Array(16); crypto.getRandomValues(a);
-      pw.type = 'text'; pw.value = Array.from(a, x => c[x % c.length]).join(''); check(pw.value);
+      pw.type = 'text'; document.getElementById('eyeIcon').innerHTML = EYE_OFF;
+      pw.value = Array.from(a, x => c[x % c.length]).join(''); check(pw.value);
     }
   </script>
 </body>
