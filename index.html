@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cloudflare.com; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src https://gstatic.com; connect-src https://pwnedpasswords.com; form-action 'none';" />
   <title>Wie sicher ist mein Passwort? – professorfilou</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cloudflare.com"></script>
+  <script src="https://cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
   <style>
     :root {
       --bg: #f8f9fa; --card: #ffffff; --text: #202124; --muted: #5f6368; --line: #dadce0;
@@ -16,7 +17,7 @@
       --yellow: #fbbc04; --yellow-soft: #fef7e0;
       --green: #34a853; --green-soft: #e6f4ea;
       --shadow-sm: 0 1px 3px rgba(60,64,67,.08);
-      --shadow-lg: 0 12px 32px rgba(60,64,67,.10);
+      --shadow-lg: 0 14px 36px rgba(60,64,67,.10);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,13 +26,12 @@
       min-height: 100vh; display: flex; flex-direction: column;
     }
     svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
-
     header {
       position: sticky; top: 0; z-index: 30;
       background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid #eceef1; padding: 14px 24px;
+      border-bottom: 1px solid #eceef1; padding: 12px 24px;
     }
-    .nav { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .nav { max-width: 860px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; font-family: 'Outfit', sans-serif; font-size: 1.4rem; font-weight: 700; text-decoration: none; color: var(--text); letter-spacing: -.02em; }
     .dots { display: flex; gap: 4px; }
     .dots span { width: 8px; height: 8px; border-radius: 50%; animation: float 2.8s infinite ease-in-out; }
@@ -40,10 +40,9 @@
     .dots span:nth-child(3) { background: var(--yellow); animation-delay: .3s; }
     .dots span:nth-child(4) { background: var(--green); animation-delay: .45s; }
     @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-
     .btn {
-      border: none; border-radius: 9999px; font-family: inherit; font-weight: 600; font-size: .88rem;
-      padding: 10px 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      border: none; border-radius: 9999px; font-family: inherit; font-weight: 600; font-size: .86rem;
+      padding: 10px 18px; cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
       transition: transform .2s cubic-bezier(.34,1.56,.64,1), background .2s, box-shadow .2s;
     }
     .btn:hover { transform: translateY(-2px); }
@@ -55,18 +54,18 @@
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
     .btn-outline:hover { background: #f1f3f4; }
 
-    main { max-width: 820px; width: 100%; margin: 0 auto; padding: 40px 18px 64px; flex: 1; }
-    .hero { text-align: center; margin-bottom: 28px; animation: fadeUp .5s ease-out; }
+    main { max-width: 820px; width: 100%; margin: 0 auto; padding: 38px 18px 64px; flex: 1; }
+    .hero { text-align: center; margin-bottom: 26px; animation: fadeUp .45s ease-out; }
     .pill {
       display: inline-flex; align-items: center; gap: 7px; background: var(--green-soft);
       color: #137333; padding: 5px 15px; border-radius: 9999px; font-size: .82rem; font-weight: 600; margin-bottom: 12px;
     }
-    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.9rem, 4vw, 2.6rem); letter-spacing: -.03em; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: .98rem; max-width: 580px; margin: 0 auto; }
+    h1 { font-family: 'Outfit', sans-serif; font-size: clamp(1.9rem, 4vw, 2.55rem); letter-spacing: -.03em; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: .96rem; max-width: 590px; margin: 0 auto; }
 
     .card {
       background: var(--card); border-radius: 28px; padding: 30px; box-shadow: var(--shadow-lg);
-      border: 1px solid #eceef1; animation: fadeUp .6s ease-out;
+      border: 1px solid #eceef1; animation: fadeUp .55s ease-out;
     }
     .input-box { position: relative; margin-bottom: 18px; }
     .input-lead { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; transition: .2s; }
@@ -85,23 +84,17 @@
 
     .segments { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
     .seg { height: 7px; border-radius: 9999px; background: #e8eaed; transition: .35s; }
-
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
     .stat { background: var(--bg); padding: 14px 16px; border-radius: 18px; }
     .stat small { display: block; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px; }
     .stat strong { font-family: 'Outfit', sans-serif; font-size: 1.25rem; }
 
-    /* Multi-Szenario Leiste */
     .scenarios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
     .scen { border: 1px solid #eceef1; border-radius: 14px; padding: 10px 14px; font-size: .82rem; }
-    .scen span { display: block; color: var(--muted); font-size: .75rem; }
-    .scen b { font-weight: 700; color: var(--text); }
+    .scen span { display: block; color: var(--muted); font-size: .74rem; }
+    .scen b { font-weight: 700; }
 
-    /* Erkannte Muster & Leak-Banner */
-    .leak-bar {
-      display: none; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; border-radius: 16px; font-size: .88rem; font-weight: 600; margin-bottom: 14px;
-    }
+    .leak-bar { display: none; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 16px; font-size: .87rem; font-weight: 600; margin-bottom: 14px; }
     .leak-bar.danger { display: flex; background: var(--red-soft); color: #c5221f; }
     .leak-bar.safe { display: flex; background: var(--green-soft); color: #137333; }
 
@@ -119,16 +112,24 @@
     .tip { background: var(--blue-soft); color: #174ea6; padding: 13px 16px; border-radius: 16px; font-size: .9rem; display: flex; align-items: center; gap: 10px; }
     .gen-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid #f1f3f4; }
 
-    /* Unten aufklappbarer Ratgeber */
-    .more-trigger { text-align: center; margin-top: 28px; }
+    .more-trigger { text-align: center; margin-top: 26px; }
     .drawer { display: none; margin-top: 22px; flex-direction: column; gap: 16px; animation: fadeUp .35s ease-out; }
     .drawer.open { display: flex; }
     .info-block { background: #fff; border-radius: 24px; padding: 24px 28px; border: 1px solid #eceef1; box-shadow: var(--shadow-sm); }
-    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.2rem; margin-bottom: 8px; display: flex; align-items: center; gap: 9px; }
-    .info-block p, .info-block li { color: var(--muted); font-size: .93rem; }
+    .info-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.18rem; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
+    .info-block p, .info-block li { color: var(--muted); font-size: .92rem; }
     .info-block p + p { margin-top: 8px; }
     .info-block ul { padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 5px; }
-    .info-block code { background: #f1f3f4; padding: 2px 7px; border-radius: 6px; color: var(--text); font-size: .85rem; }
+    .info-block code { background: #f1f3f4; padding: 2px 7px; border-radius: 6px; color: var(--text); font-size: .84rem; }
+
+    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px; }
+    .pipe-step { border: 1px solid #eceef1; border-radius: 16px; padding: 12px 14px; background: var(--bg); }
+    .pipe-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; gap: 6px; }
+    .pipe-step strong { font-size: .85rem; color: var(--text); }
+    .pipe-status { font-size: .71rem; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: #e8eaed; color: var(--muted); }
+    .pipe-status.hit { background: var(--red-soft); color: #c5221f; }
+    .pipe-status.clean { background: var(--green-soft); color: #137333; }
+    .pipe-step p { font-size: .81rem !important; margin: 0 !important; }
 
     .toast {
       position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px);
@@ -149,8 +150,8 @@
         <div class="dots"><span></span><span></span><span></span><span></span></div>
         professorfilou
       </a>
-      <button type="button" class="btn btn-soft" id="hibpBtn" onclick="checkHIBP()">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+      <button type="button" class="btn btn-soft" onclick="checkHIBP()">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg>
         Datenleck-Check (k-Anonymity)
       </button>
     </div>
@@ -159,11 +160,11 @@
   <main>
     <section class="hero">
       <div class="pill">
-        <svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2z"/></svg>
-        100% lokal im Browser – Keine Übertragung an Server
+        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+        100% lokal im Browser – Keine Übertragung, keine Speicherung
       </div>
       <h1>Wie sicher ist mein Passwort?</h1>
-      <p>Kombiniert <strong>zxcvbn</strong>, deutsche Wort-Segmentierung, Shannon-Entropie, QWERTZ-Musteranalyse und optionalen Datenleck-Abgleich.</p>
+      <p>Multi-Algorithmus-Analyse mit <strong>zxcvbn</strong>, deutscher Wort-Segmentierung, QWERTZ-Mustererkennung, Entropie-Rechner und optionalem Datenleck-Abgleich.</p>
     </section>
 
     <section class="card">
@@ -213,7 +214,7 @@
 
       <div class="tip">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-        <span id="tip">Gib ein Passwort ein oder erzeuge unten einen merkbaren deutschen Satz bzw. ein Zufalls-Passwort.</span>
+        <span id="tip">Gib ein Passwort ein oder klicke unten auf „Wie funktioniert der Check &amp; mehr Infos“, um live zu sehen, wie die Algorithmen arbeiten.</span>
       </div>
 
       <div class="gen-row">
@@ -230,35 +231,59 @@
         </div>
       </div>
     </section>
-
-    <!-- UNTEN DRÜCKBAR: MEHR INFOS NACHLESEN (WIE ORIGINAL) -->
     <div class="more-trigger">
-      <button type="button" class="btn btn-outline" id="moreBtn" onclick="toggleInfos()">
+      <button type="button" class="btn btn-outline" onclick="toggleInfos()">
         <svg id="moreIcon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
-        <span id="moreText">Mehr Infos &amp; Tipps zur Passwortsicherheit nachlesen</span>
+        <span id="moreText">Wie funktioniert der Check &amp; mehr Infos nachlesen</span>
       </button>
     </div>
 
     <section class="drawer" id="infoDrawer">
       <div class="info-block">
         <h2>
-          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-          Wie sicher ist mein Passwort? – Datenschutz &amp; Berechnung
+          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"/></svg>
+          So arbeitet die Prüf-Engine in Echtzeit (Live-Diagnose)
         </h2>
-        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder zu uns übertragen</strong>. Es bleibt auf deinem Rechner, denn die gesamte Berechnung findet lokal in deinem Browser statt. Beim optionalen Datenleck-Check wird per <strong>k-Anonymity</strong> ausschließlich ein 5-stelliger SHA-1-Präfix abgefragt.</p>
-        <p>Da es keine offizielle Formel für Passwortsicherheit gibt und Angreifer über immer schnellere Hardware verfügen, ist die dargestellte Knack-Zeit ein grober Richtwert. Im Zweifel kann ein Angreifer das Passwort durch gezieltes Erraten sogar noch schneller finden.</p>
+        <p>Während du tippst, durchläuft dein Passwort nacheinander vier unabhängige Prüf-Algorithmen direkt im Arbeitsspeicher deines Browsers:</p>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>1. Wort-Segmentierung</strong><span class="pipe-status" id="st-seg">Bereit</span></div>
+            <p>Zerlegt zusammengesetzte Wörter wie <code>hallowiegehts</code> oder rückwärts geschriebene Begriffe (<code>trowssap</code>).</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>2. Leetspeak-Decoder</strong><span class="pipe-status" id="st-leet">Bereit</span></div>
+            <p>Wandelt <code>a→4</code>, <code>e→3</code>, <code>i→1</code>, <code>o→0</code>, <code>s→5</code> zurück und entlarvt Schein-Komplexität.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>3. QWERTZ-Graph</strong><span class="pipe-status" id="st-qwertz">Bereit</span></div>
+            <p>Erkennt benachbarte Tastenfolgen auf deutschen Tastaturen wie <code>qwertz</code>, <code>asdfgh</code> oder <code>yxcvbn</code>.</p>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-head"><strong>4. zxcvbn &amp; 9 Datenbanken</strong><span class="pipe-status" id="st-zxc">Bereit</span></div>
+            <p>Prüft gegen über 30.000 englische/deutsche Wörter, Vornamen, Nachnamen, Jahreszahlen &amp; Leak-Listen.</p>
+          </div>
+        </div>
       </div>
 
       <div class="info-block">
         <h2>
-          <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+          <svg style="color:var(--green)" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+          Datenschutz &amp; Warum nichts gespeichert wird
+        </h2>
+        <p>Das eingegebene Passwort wird <strong>nicht gespeichert oder übertragen</strong>. Es bleibt komplett auf deinem Rechner, da die Berechnung ausschließlich in JavaScript auf deinem Gerät stattfindet. Eine strenge <code>Content-Security-Policy (CSP)</code> verbietet dem Browser zudem technisch, Formulardaten abzusenden.</p>
+        <p>Beim optionalen <strong>Datenleck-Check</strong> wird per <strong>k-Anonymity</strong> nur ein 5-stelliger <code>SHA-1</code>-Präfix an die Have-I-Been-Pwned-API gesendet – niemals dein Passwort oder der vollständige Hash.</p>
+      </div>
+
+      <div class="info-block">
+        <h2>
+          <svg style="color:var(--blue)" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
           Tipps für gute und merkbare Passwörter
         </h2>
         <ul>
-          <li>Gute Passwörter muss man sich auch merken können – sonst landen sie auf unsicheren Zetteln.</li>
-          <li>Für Menschen kryptische Kombinationen wie <code>zXcv6n!</code> sind für heutige Grafikkarten oft in unter <strong>2 Tagen</strong> geknackt.</li>
-          <li>Ein ganzer Satz ist leicht zu merken und extrem stark: <code>MeinPasswortistgut&amp;sicher</code> oder ein zufälliger Satz aus mehreren Wörtern mit Zahl und Sonderzeichen.</li>
-          <li>Zusammengesetzte Alltagswörter wie <code>hallowiegehts</code> oder Namen sind für Wörterbuch-Angriffe leichte Beute.</li>
+          <li>Gute und sichere Passwörter muss man sich auch merken können.</li>
+          <li>Für Menschen kryptische Passwörter wie <code>zXcv6n!</code> sind für aktuelle Hardware in weniger als <strong>2 Tagen</strong> geknackt.</li>
+          <li>Ein ganzer Satz ist einfach zu merken und deutlich sicherer: <code>MeinPasswortistgut&amp;sicher</code> oder ein zufälliger Satz aus mehreren Wörtern mit Sonderzeichen und Zahl.</li>
+          <li>Auch starke Passwörter sollte man nicht für mehrere Konten gleichzeitig nutzen.</li>
         </ul>
       </div>
 
@@ -267,12 +292,12 @@
           <svg style="color:var(--red)" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5z"/></svg>
           Typische Angriffe &amp; verwendete Wörterbücher
         </h2>
-        <p>Bei <strong>WLAN-Passwörtern</strong> oder <strong>Online-Logins (z. B. Facebook)</strong> sind keine Milliarden Versuche pro Sekunde möglich. Werden jedoch Datenbanken gestohlen, prüfen Angreifer mit spezialisierten Algorithmen:</p>
+        <p>Bei <strong>WLAN-Passwörtern</strong> oder <strong>Online-Logins</strong> kann ein Angreifer nicht Millionen Eingaben pro Sekunde testen. Werden jedoch Datenbanken gestohlen, prüfen Angreifer mit spezialisierten Programmen:</p>
         <ul>
-          <li><code>dict-name deutsch / english</code> – Treffer in häufigen deutschen und englischen Wörtern (auch zusammengesetzt).</li>
-          <li><code>vornamenm / vornamenf / nachnamen</code> – Häufige deutsche und englische Vor- und Nachnamen.</li>
-          <li><code>passwords</code> – Bekannte geleakte Passwörter sowie Tastaturwege (<code>qwertz</code>, <code>yxcvbn</code>, <code>123456</code>).</li>
-          <li><code>l33t subs</code> – Ersetzung von Buchstaben durch Ziffern/Symbole (<code>a→4</code>, <code>e→3</code>, <code>i→1</code>, <code>o→0</code>, <code>s→5</code>), weshalb <code>P4s5w0rt!</code> heute sofort durchfällt.</li>
+          <li><code>deutsch</code> &amp; <code>english</code>: die häufigsten deutschen und englischen Wörter.</li>
+          <li><code>vornamenm</code> / <code>vornamenf</code> / <code>nachnamen</code>: häufige deutsche Vor- und Nachnamen.</li>
+          <li><code>male_names</code> / <code>female_names</code> / <code>surnames</code>: englische Vor- und Nachnamen.</li>
+          <li><code>passwords</code>: häufig verwendete Passwörter sowie <code>l33t subs</code> (<code>P4s5w0rt!</code>).</li>
         </ul>
       </div>
     </section>
@@ -326,8 +351,8 @@
     const norm = s => s.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss');
     const deLeet = s => norm(s).split('').map(c => LEET[c] || c).join('');
     const revStr = s => s.split('').reverse().join('');
+    const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    // Dynamic-Programming Wort-Segmentierung (erkennt z.B. "hallowiegehts" -> hallo + wie + gehts)
     function segmentWords(raw) {
       const n = raw.length;
       const lower = norm(raw);
@@ -361,7 +386,6 @@
       return dp[n].tokens.filter(t => t.known);
     }
 
-    // Shannon-Entropie (Bit)
     function shannonEntropy(str) {
       const freq = {};
       for (const ch of str) freq[ch] = (freq[ch] || 0) + 1;
@@ -373,7 +397,6 @@
       return Math.round(h * str.length);
     }
 
-    // QWERTZ-Tastaturmuster prüfen
     function findQwertzWalk(str) {
       const rows = ['1234567890ß', 'qwertzuiopü', 'asdfghjklöä', 'yxcvbnm', '1qay2wsx3edc4rfv5tgb6zhn7ujm'];
       const low = str.toLowerCase();
@@ -403,6 +426,13 @@
       return 'Milliarden Jahre';
     }
 
+    function setPipe(id, hit, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'pipe-status ' + (hit === null ? '' : (hit ? 'hit' : 'clean'));
+      el.textContent = text;
+    }
+
     function check(val) {
       tokensEl.innerHTML = '';
       leakBar.className = 'leak-bar';
@@ -413,13 +443,21 @@
         labelEl.style.color = 'var(--text)'; entropyEl.textContent = '0 Bit';
         tWlan.textContent = '–'; tOnline.textContent = '–'; tThrottled.textContent = '–';
         matchBox.classList.remove('show');
-        tipEl.textContent = 'Gib ein Passwort ein oder erzeuge unten einen merkbaren deutschen Satz bzw. ein Zufalls-Passwort.';
+        tipEl.textContent = 'Gib ein Passwort ein oder klicke unten auf „Wie funktioniert der Check & mehr Infos“, um live zu sehen, wie die Algorithmen arbeiten.';
+        ['st-seg','st-leet','st-qwertz','st-zxc'].forEach(id => setPipe(id, null, 'Bereit'));
         return;
       }
 
       const z = typeof zxcvbn === 'function' ? zxcvbn(val, ALL_WORDS) : null;
       const segHits = segmentWords(val);
       const qwertzHit = findQwertzWalk(val);
+      const hasLeet = segHits.some(m => m.tag === 'l33t subs') || (z && z.sequence && z.sequence.some(s => s.l33t));
+
+      setPipe('st-seg', segHits.length > 0, segHits.length > 0 ? `${segHits.length} Treffer` : 'Kein Treffer');
+      setPipe('st-leet', hasLeet, hasLeet ? 'Erkannt' : 'Unauffällig');
+      setPipe('st-qwertz', !!qwertzHit, qwertzHit ? `Muster: ${qwertzHit}` : 'Unauffällig');
+      const zMatches = z && z.sequence ? z.sequence.filter(s => s.pattern !== 'bruteforce').length : 0;
+      setPipe('st-zxc', zMatches > 0, zMatches > 0 ? `${zMatches} Muster` : 'Sicher');
 
       let guesses = z ? z.guesses : Math.pow(60, val.length);
       let score = z ? z.score : 1;
@@ -437,40 +475,40 @@
         score = 0;
       }
 
-      // Multi-Szenario Zeiten berechnen
-      timeEl.textContent = fmtTime(guesses / 1e11);          // Offline GPU-Cluster (100 Mrd./s)
-      tWlan.textContent = fmtTime(guesses / 1e5);            // WLAN WPA2 (100.000/s)
-      tOnline.textContent = fmtTime(guesses / 10);           // Online ohne Sperre (10/s)
-      tThrottled.textContent = fmtTime((guesses / 100) * 3600); // Online mit Sperre (100/Std.)
+      timeEl.textContent = fmtTime(guesses / 1e11);
+      tWlan.textContent = fmtTime(guesses / 1e5);
+      tOnline.textContent = fmtTime(guesses / 10);
+      tThrottled.textContent = fmtTime((guesses / 100) * 3600);
       entropyEl.textContent = shannonEntropy(val) + ' Bit';
 
       const seen = new Set();
       segHits.forEach(m => {
         seen.add(m.text.toLowerCase());
-        tokensEl.innerHTML += `<div class="token"><code>${m.text}</code><span class="tag tag-red">dict: ${m.dict}</span>${m.tag ? `<span class="tag tag-yel">${m.tag}</span>` : ''}</div>`;
+        tokensEl.innerHTML += `<div class="token"><code>${esc(m.text)}</code><span class="tag tag-red">dict: ${esc(m.dict)}</span>${m.tag ? `<span class="tag tag-yel">${esc(m.tag)}</span>` : ''}</div>`;
       });
 
       if (qwertzHit && !seen.has(qwertzHit.toLowerCase())) {
         seen.add(qwertzHit.toLowerCase());
-        tokensEl.innerHTML += `<div class="token"><code>${qwertzHit}</code><span class="tag tag-blu">QWERTZ-Tastaturweg</span></div>`;
+        tokensEl.innerHTML += `<div class="token"><code>${esc(qwertzHit)}</code><span class="tag tag-blu">QWERTZ-Tastaturweg</span></div>`;
       }
 
       if (z && z.sequence) {
         z.sequence.forEach(s => {
           if (s.pattern === 'bruteforce' || seen.has(s.token.toLowerCase())) return;
           const lbl = s.pattern === 'dictionary' ? `dict: ${s.dictionary_name === 'user_inputs' ? 'deutsch' : s.dictionary_name}` : s.pattern;
-          tokensEl.innerHTML += `<div class="token"><code>${s.token}</code><span class="tag tag-blu">${lbl}</span>${s.l33t ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
+          tokensEl.innerHTML += `<div class="token"><code>${esc(s.token)}</code><span class="tag tag-blu">${esc(lbl)}</span>${s.l33t ? '<span class="tag tag-yel">l33t subs</span>' : ''}</div>`;
         });
       }
       matchBox.classList.toggle('show', tokensEl.children.length > 0);
 
-      const lv = [
+      const levels = [
         [1, 'var(--red)', 'Sehr schwach', 'Extrem leicht zu erraten! Besteht aus bekannten Wörtern, Namen oder Tastaturmustern.'],
         [1, 'var(--red)', 'Schwach', 'Bekannte Wörter oder Leetspeak reichen gegen moderne Wörterbuch-Attacken nicht aus.'],
         [2, 'var(--yellow)', 'Mittel', 'Für einfache Logins okay, aber für wichtige Konten noch zu kurz oder erratbar.'],
-        [3, 'var(--blue)', 'Stark', 'Gutes Passwort mit hoher Länge und wenig vorhersagbaren Mustern.'],
+        [3, 'var(--blue)', 'Stark', 'Gutes Passwort mit hoher Länge und wenigen vorhersagbaren Mustern.'],
         [4, 'var(--green)', 'Sehr stark', 'Ausgezeichnet! Selbst mit großen Datenbanken und GPU-Clustern extrem schwer zu knacken.']
-      ][Math.min(4, Math.max(0, score))];
+      ];
+      const lv = levels[Math.min(4, Math.max(0, score))];
 
       segs.forEach((s, idx) => s.style.background = idx < lv ? lv : '#e8eaed');
       labelEl.textContent = lv;
@@ -478,7 +516,6 @@
       tipEl.textContent = lv;
     }
 
-    // Have I Been Pwned k-Anonymity Check (sendet nur 5 Zeichen SHA-1 Präfix)
     async function checkHIBP() {
       const val = pw.value;
       if (!val) { tipEl.textContent = 'Bitte gib zuerst ein Passwort ein, um es gegen Datenlecks zu prüfen.'; return; }
@@ -507,7 +544,7 @@
     function toggleInfos() {
       const drawer = document.getElementById('infoDrawer');
       const open = drawer.classList.toggle('open');
-      document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Mehr Infos & Tipps zur Passwortsicherheit nachlesen';
+      document.getElementById('moreText').textContent = open ? 'Infos wieder einklappen' : 'Wie funktioniert der Check & mehr Infos nachlesen';
       document.getElementById('moreIcon').style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
       if (open) drawer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
